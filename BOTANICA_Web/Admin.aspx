@@ -88,7 +88,7 @@
                                     <ItemTemplate>
                                         <div class="chart-col">
                                             <div class="chart-val"><%# Eval("LabelMoney") %></div>
-                                            <div class="chart-bar" style='<%# "height:" + Eval("Percent") + "%;" %>'></div>
+                                            <asp:Panel runat="server" CssClass="chart-bar" Height='<%# System.Web.UI.WebControls.Unit.Percentage(Convert.ToDouble(Eval("Percent"))) %>' />
                                             <div class="chart-lbl"><%# Eval("MonthLabel") %></div>
                                         </div>
                                     </ItemTemplate>
