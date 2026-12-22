@@ -29,14 +29,17 @@
                             <div class="d-flex flex-wrap gap-2 mt-2">
                                 <asp:Repeater ID="rptGallery" runat="server">
                                     <ItemTemplate>
-                                        <img src='<%# Eval("DuongDan") %>' alt='<%# Eval("MoTaAnh") %>' style="width:68px; height:68px; object-fit:cover; border-radius:8px; border:1px solid #dee2e6;" />
+                                        <img src='<%# Eval("DuongDan") %>' alt='<%# Eval("MoTaAnh") %>' onclick="doiAnhChinh(this.src);" style="width:68px; height:68px; object-fit:cover; border-radius:8px; border:1px solid #dee2e6; cursor:pointer;" title="Nhấn để xem ảnh này" />
                                     </ItemTemplate>
                                 </asp:Repeater>
                             </div>
                         </div>
                         <div class="col-md-7">
                             <span class="badge bg-success mb-2"><asp:Label ID="lblCategory" runat="server"></asp:Label></span>
-                            <h2 class="fw-bold mb-2"><asp:Label ID="lblName" runat="server"></asp:Label></h2>
+                            <h2 class="fw-bold mb-1"><asp:Label ID="lblName" runat="server"></asp:Label></h2>
+                            <div class="small text-warning fw-semibold mb-2">
+                                <asp:Label ID="lblAvgRating" runat="server"></asp:Label>
+                            </div>
                             <div class="mb-3">
                                 <span class="fs-3 fw-bold text-success"><asp:Label ID="lblPrice" runat="server"></asp:Label></span>
                                 <span class="text-muted text-decoration-line-through ms-2"><asp:Label ID="lblOriginalPrice" runat="server"></asp:Label></span>
@@ -100,8 +103,36 @@
                     </asp:Repeater>
                     <asp:Label ID="lblNoReviews" runat="server" Visible="false" CssClass="text-muted small" Text="Chưa có đánh giá nào cho sản phẩm này."></asp:Label>
                 </div>
+
+                <!-- Sản phẩm liên quan -->
+                <asp:Panel ID="pnlRelated" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4 mt-4">
+                    <h5 class="fw-bold text-success mb-3">Sản phẩm liên quan</h5>
+                    <div class="row g-3">
+                        <asp:Repeater ID="rptRelated" runat="server">
+                            <ItemTemplate>
+                                <div class="col-6 col-md-3">
+                                    <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>' class="text-decoration-none text-dark">
+                                        <div class="card h-100 border rounded-3">
+                                            <img src='<%# Eval("AnhDaiDien") %>' alt='<%# Eval("TenSanPham") %>' style="height:150px; object-fit:cover;" class="card-img-top" />
+                                            <div class="card-body p-2">
+                                                <div class="small fw-bold text-truncate"><%# Eval("TenSanPham") %></div>
+                                                <div class="small text-success fw-semibold"><%# string.Format("{0:N0}đ", Eval("GiaBan")) %></div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
+                </asp:Panel>
             </asp:Panel>
         </div>
     </form>
+    <script type="text/javascript">
+        function doiAnhChinh(src) {
+            var mainImg = document.getElementById('<%= imgMain.ClientID %>');
+            if (mainImg) mainImg.src = src;
+        }
+    </script>
 </body>
 </html>

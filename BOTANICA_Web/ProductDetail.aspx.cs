@@ -68,6 +68,33 @@ namespace BOTANICA_Web
                 rptReviews.DataSource = reviews;
                 rptReviews.DataBind();
                 lblNoReviews.Visible = !reviews.Any();
+
+                if (reviews.Any())
+                {
+                    double avg = reviews.Average(r => r.SoSao);
+                    lblAvgRating.Text = $"★ {avg:0.0} / 5 ({reviews.Count} đánh giá)";
+                }
+                else
+                {
+                    lblAvgRating.Text = "Chưa có đánh giá";
+                }
+
+                var related = db.SanPham
+                    .Where(p => p.TrangThai && p.MaDanhMuc == sp.MaDanhMuc && p.MaSanPham != ProductId)
+                    .OrderByDescending(p => p.LuotBan)
+                    .Take(4)
+                    .Select(p => new
+                    {
+                        p.MaSanPham,
+                        p.TenSanPham,
+                        p.GiaBan,
+                        p.AnhDaiDien
+                    })
+                    .ToList();
+
+                pnlRelated.Visible = related.Any();
+                rptRelated.DataSource = related;
+                rptRelated.DataBind();
             }
         }
 

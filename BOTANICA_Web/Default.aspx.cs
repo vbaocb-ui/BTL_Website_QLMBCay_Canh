@@ -52,6 +52,7 @@ namespace BOTANICA_Web
                 {
                     LoadCategories();
                     LoadSavedAddresses();
+                    LoadAvailablePromos();
                     LoadProducts();
                     BindCart();
                 }
@@ -65,20 +66,29 @@ namespace BOTANICA_Web
                 using (var db = new ModelCayCanh())
                 {
                     db.Database.Connection.Open();
-                    lblDbStatus.Text = "SQL Connected: BOTANICA";
-                    lblDbStatus.CssClass = "ms-3 badge bg-success";
                     pnlError.Visible = false;
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                lblDbStatus.Text = "SQL Disconnected";
-                lblDbStatus.CssClass = "ms-3 badge bg-danger";
                 pnlError.Visible = true;
                 lblError.Text = ex.Message + " — Hãy kiểm tra chuỗi kết nối trong Web.config.";
                 return false;
             }
+        }
+
+        protected void btnToggleCart_Click(object sender, EventArgs e)
+        {
+            bool show = !pnlCartSection.Visible;
+            pnlCartSection.Visible = show;
+            productGridCol.Attributes["class"] = show ? "col-lg-8" : "col-12";
+        }
+
+        protected void btnCloseCart_Click(object sender, EventArgs e)
+        {
+            pnlCartSection.Visible = false;
+            productGridCol.Attributes["class"] = "col-12";
         }
 
         private void UpdateAuthUI()
@@ -223,7 +233,12 @@ namespace BOTANICA_Web
                         sp.GiaGoc,
                         sp.SoLuong,
                         sp.AnhDaiDien,
-                        sp.DanhMuc.TenDanhMuc
+                        sp.LaSanPhamMoi,
+                        sp.DanhMuc.TenDanhMuc,
+                        ReviewCount = sp.DanhGia.Count(dg => dg.TrangThaiHienThi),
+                        AvgStars = sp.DanhGia.Any(dg => dg.TrangThaiHienThi)
+                            ? sp.DanhGia.Where(dg => dg.TrangThaiHienThi).Average(dg => (double)dg.SoSao)
+                            : 0.0
                     })
                     .ToList();
                 rptProducts.DataBind();
@@ -435,6 +450,40 @@ namespace BOTANICA_Web
             lblSubTotal.Text = string.Format("{0:N0}đ", subTotal);
             lblDiscount.Text = string.Format("-{0:N0}đ", discount);
             lblCartTotal.Text = string.Format("{0:N0}đ", total);
+            lblCartCountBadge.Text = cart.Sum(x => x.SoLuong).ToString();
+        }
+
+        private void LoadAvailablePromos()
+        {
+            using (var db = new ModelCayCanh())
+            {
+                var now = DateTime.Now;
+                var promos = db.KhuyenMai
+                    .Where(k => k.TrangThai && k.NgayBatDau <= now && k.NgayKetThuc >= now && k.DaSuDung < k.SoLuongMa)
+                    .OrderByDescending(k => k.GiaTriGiam)
+                    .ToList()
+                    .Select(k => new
+                    {
+                        k.MaCode,
+                        MoTaNgan = k.LoaiGiam == "PhanTram"
+                            ? $"Giảm {k.GiaTriGiam:0}% (đơn từ {k.DonToiThieu:N0}đ)"
+                            : $"Giảm {k.GiaTriGiam:N0}đ (đơn từ {k.DonToiThieu:N0}đ)"
+                    })
+                    .ToList();
+
+                pnlAvailablePromos.Visible = promos.Any();
+                rptAvailablePromos.DataSource = promos;
+                rptAvailablePromos.DataBind();
+            }
+        }
+
+        protected void rptAvailablePromos_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "UsePromo")
+            {
+                txtPromoCode.Text = e.CommandArgument.ToString();
+                btnApplyPromo_Click(btnApplyPromo, EventArgs.Empty);
+            }
         }
 
         protected void btnApplyPromo_Click(object sender, EventArgs e)
@@ -512,6 +561,7 @@ namespace BOTANICA_Web
                         TenNguoiNhan = txtReceiverName.Text.Trim(),
                         SoDienThoaiGiao = txtReceiverPhone.Text.Trim(),
                         DiaChiGiao = txtReceiverAddress.Text.Trim(),
+                        GhiChu = txtOrderNote.Text.Trim(),
                         TamTinh = subTotal,
                         TienGiam = discount,
                         PhiVanChuyen = 0,
@@ -570,12 +620,26 @@ namespace BOTANICA_Web
                     SessionCart = new List<CartItem>();
                     AppliedPromoId = null;
                     txtPromoCode.Text = string.Empty;
+                    txtOrderNote.Text = string.Empty;
                     lblPromoMsg.Text = string.Empty;
                     BindCart();
+                    LoadAvailablePromos();
                     LoadProducts();
                     pnlError.Visible = false;
                     pnlSuccess.Visible = true;
                     lblSuccess.Text = $"Đặt hàng thành công! Mã đơn hàng #{donHang.MaDonHang} đã được lưu vào SQL Server.";
+
+                    if (ddlPayment.SelectedValue != "Thanh toán khi nhận hàng (COD)")
+                    {
+                        pnlPaymentGuide.Visible = true;
+                        lblPayMethodTitle.Text = ddlPayment.SelectedValue;
+                        lblPayAmount.Text = string.Format("{0:N0}đ", total);
+                        lblPayOrderCode.Text = donHang.MaDonHang.ToString();
+                    }
+                    else
+                    {
+                        pnlPaymentGuide.Visible = false;
+                    }
                 }
                 catch (Exception ex)
                 {

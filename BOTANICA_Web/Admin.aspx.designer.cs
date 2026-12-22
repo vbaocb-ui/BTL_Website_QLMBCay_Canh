@@ -742,5 +742,45 @@ namespace BOTANICA_Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvAccounts;
+
+        protected global::System.Web.UI.WebControls.DropDownList ddlChartYear;
+        protected global::System.Web.UI.WebControls.Panel pnlProductGallery;
+        protected global::System.Web.UI.WebControls.Label lblGalleryProdId;
+        protected global::System.Web.UI.WebControls.FileUpload fuGalleryImg;
+        protected global::System.Web.UI.WebControls.TextBox txtGalleryDesc;
+        protected global::System.Web.UI.WebControls.CheckBox chkGalleryMain;
+        protected global::System.Web.UI.WebControls.Button btnAddGalleryImg;
+        protected global::System.Web.UI.WebControls.GridView gvProductGallery;
+        protected global::System.Web.UI.WebControls.HiddenField hfOldCatImage;
+        protected global::System.Web.UI.WebControls.FileUpload fuAnhDM;
+        protected global::System.Web.UI.WebControls.Button btnExportOrders;
+        protected global::System.Web.UI.WebControls.Label lblDetailReceiver;
+        protected global::System.Web.UI.WebControls.Label lblDetailNote;
+        protected global::System.Web.UI.WebControls.Label lblDetailSubTotal;
+        protected global::System.Web.UI.WebControls.Label lblDetailPromoCode;
+        protected global::System.Web.UI.WebControls.Label lblDetailDiscount;
+        protected global::System.Web.UI.WebControls.Label lblDetailShipFee;
+        protected global::System.Web.UI.WebControls.Label lblDetailTotal;
+        protected global::System.Web.UI.WebControls.Label lblDetailPayMethod;
+        protected global::System.Web.UI.WebControls.Label lblDetailPayStatus;
+        protected global::System.Web.UI.WebControls.Label lblDetailPayDate;
+        protected global::System.Web.UI.WebControls.DropDownList ddlPayStatusUpdate;
+        protected global::System.Web.UI.WebControls.TextBox txtPayTransCode;
+        protected global::System.Web.UI.WebControls.Button btnUpdatePayment;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchPromo;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterPromo;
+        protected global::System.Web.UI.WebControls.Button btnFilterPromo;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchReview;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterStars;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterReviewStatus;
+        protected global::System.Web.UI.WebControls.Button btnFilterReview;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccName;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccUser;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccEmail;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccPhone;
+        protected global::System.Web.UI.WebControls.DropDownList ddlNewAccRole;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccAddress;
+        protected global::System.Web.UI.WebControls.TextBox txtNewAccPass;
+        protected global::System.Web.UI.WebControls.Button btnCreateAccount;
     }
 }
