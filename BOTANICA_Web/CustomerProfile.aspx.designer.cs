@@ -24,5 +24,17 @@ namespace BOTANICA_Web
         protected global::System.Web.UI.WebControls.Panel pnlMyOrderDetail;
         protected global::System.Web.UI.WebControls.Label lblMyOrderId;
         protected global::System.Web.UI.WebControls.GridView gvMyOrderItems;
+        protected global::System.Web.UI.WebControls.HiddenField hfAddrId;
+        protected global::System.Web.UI.WebControls.Button btnCancelEditAddr;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterMyOrderStatus;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderReceiver;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderAddr;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderNote;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderPayMethod;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderPayStatus;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderSubTotal;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderDiscount;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderShip;
+        protected global::System.Web.UI.WebControls.Label lblMyOrderTotal;
     }
 }

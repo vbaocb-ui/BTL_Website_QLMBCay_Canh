@@ -26,5 +26,8 @@ namespace BOTANICA_Web
         protected global::System.Web.UI.WebControls.Label lblReviewMsg;
         protected global::System.Web.UI.WebControls.Repeater rptReviews;
         protected global::System.Web.UI.WebControls.Label lblNoReviews;
+        protected global::System.Web.UI.WebControls.Label lblAvgRating;
+        protected global::System.Web.UI.WebControls.Panel pnlRelated;
+        protected global::System.Web.UI.WebControls.Repeater rptRelated;
     }
 }

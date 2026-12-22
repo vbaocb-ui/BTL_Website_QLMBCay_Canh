@@ -118,22 +118,47 @@ namespace BOTANICA_Web
 
             using (var db = new ModelCayCanh())
             {
-                bool hasAny = db.DiaChiGiaoHang.Any(d => d.MaTaiKhoan == CurrentUserId);
-                db.DiaChiGiaoHang.Add(new DiaChiGiaoHang
+                if (int.TryParse(hfAddrId.Value, out int editAddrId) && editAddrId > 0)
                 {
-                    MaTaiKhoan = CurrentUserId,
-                    TenNguoiNhan = txtAddrName.Text.Trim(),
-                    SoDienThoaiNhan = txtAddrPhone.Text.Trim(),
-                    DiaChiChiTiet = txtAddrDetail.Text.Trim(),
-                    MacDinh = !hasAny
-                });
-                db.SaveChanges();
+                    var addr = db.DiaChiGiaoHang.FirstOrDefault(a => a.MaDiaChi == editAddrId && a.MaTaiKhoan == CurrentUserId);
+                    if (addr != null)
+                    {
+                        addr.TenNguoiNhan = txtAddrName.Text.Trim();
+                        addr.SoDienThoaiNhan = txtAddrPhone.Text.Trim();
+                        addr.DiaChiChiTiet = txtAddrDetail.Text.Trim();
+                        db.SaveChanges();
+                        ShowMsg("Cập nhật địa chỉ thành công!", true);
+                    }
+                }
+                else
+                {
+                    bool hasAny = db.DiaChiGiaoHang.Any(d => d.MaTaiKhoan == CurrentUserId);
+                    db.DiaChiGiaoHang.Add(new DiaChiGiaoHang
+                    {
+                        MaTaiKhoan = CurrentUserId,
+                        TenNguoiNhan = txtAddrName.Text.Trim(),
+                        SoDienThoaiNhan = txtAddrPhone.Text.Trim(),
+                        DiaChiChiTiet = txtAddrDetail.Text.Trim(),
+                        MacDinh = !hasAny
+                    });
+                    db.SaveChanges();
+                    ShowMsg("Đã thêm địa chỉ mới!", true);
+                }
             }
 
-            txtAddrName.Text = txtAddrPhone.Text = txtAddrDetail.Text = string.Empty;
-            ShowMsg("Đã thêm địa chỉ mới!", true);
+            ResetAddrForm();
             LoadAddresses();
         }
+
+        private void ResetAddrForm()
+        {
+            hfAddrId.Value = string.Empty;
+            txtAddrName.Text = txtAddrPhone.Text = txtAddrDetail.Text = string.Empty;
+            btnAddAddress.Text = "+ Thêm địa chỉ";
+            btnCancelEditAddr.Visible = false;
+        }
+
+        protected void btnCancelEditAddr_Click(object sender, EventArgs e) => ResetAddrForm();
 
         protected void gvAddresses_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -144,7 +169,17 @@ namespace BOTANICA_Web
                 var addr = db.DiaChiGiaoHang.FirstOrDefault(a => a.MaDiaChi == addrId && a.MaTaiKhoan == CurrentUserId);
                 if (addr == null) return;
 
-                if (e.CommandName == "SetDefault")
+                if (e.CommandName == "EditAddr")
+                {
+                    hfAddrId.Value = addr.MaDiaChi.ToString();
+                    txtAddrName.Text = addr.TenNguoiNhan;
+                    txtAddrPhone.Text = addr.SoDienThoaiNhan;
+                    txtAddrDetail.Text = addr.DiaChiChiTiet;
+                    btnAddAddress.Text = "Lưu địa chỉ";
+                    btnCancelEditAddr.Visible = true;
+                    return;
+                }
+                else if (e.CommandName == "SetDefault")
                 {
                     var all = db.DiaChiGiaoHang.Where(a => a.MaTaiKhoan == CurrentUserId).ToList();
                     foreach (var a in all) a.MacDinh = (a.MaDiaChi == addrId);
@@ -163,13 +198,24 @@ namespace BOTANICA_Web
         {
             using (var db = new ModelCayCanh())
             {
-                gvMyOrders.DataSource = db.DonHang
-                    .Where(d => d.MaTaiKhoan == CurrentUserId)
+                var query = db.DonHang.Where(d => d.MaTaiKhoan == CurrentUserId);
+                if (!string.IsNullOrEmpty(ddlFilterMyOrderStatus.SelectedValue))
+                {
+                    string st = ddlFilterMyOrderStatus.SelectedValue;
+                    query = query.Where(d => d.TrangThai == st);
+                }
+
+                gvMyOrders.DataSource = query
                     .OrderByDescending(d => d.NgayDat)
                     .Select(d => new { d.MaDonHang, d.NgayDat, d.TenNguoiNhan, d.TongTien, d.TrangThai })
                     .ToList();
                 gvMyOrders.DataBind();
             }
+        }
+
+        protected void ddlFilterMyOrderStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadMyOrders();
         }
 
         protected void gvMyOrders_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -185,6 +231,18 @@ namespace BOTANICA_Web
                 {
                     pnlMyOrderDetail.Visible = true;
                     lblMyOrderId.Text = dh.MaDonHang.ToString();
+                    lblMyOrderReceiver.Text = $"{dh.TenNguoiNhan} ({dh.SoDienThoaiGiao})";
+                    lblMyOrderAddr.Text = dh.DiaChiGiao;
+                    lblMyOrderNote.Text = string.IsNullOrWhiteSpace(dh.GhiChu) ? "Không có" : dh.GhiChu;
+                    lblMyOrderSubTotal.Text = string.Format("{0:N0}đ", dh.TamTinh);
+                    lblMyOrderDiscount.Text = string.Format("-{0:N0}đ", dh.TienGiam);
+                    lblMyOrderShip.Text = string.Format("{0:N0}đ", dh.PhiVanChuyen);
+                    lblMyOrderTotal.Text = string.Format("{0:N0}đ", dh.TongTien);
+
+                    var tt = db.ThanhToan.FirstOrDefault(t => t.MaDonHang == orderId);
+                    lblMyOrderPayMethod.Text = tt != null ? tt.PhuongThuc : "COD";
+                    lblMyOrderPayStatus.Text = tt != null ? tt.TrangThaiThanhToan : "Chưa thanh toán";
+
                     gvMyOrderItems.DataSource = db.ChiTietDonHang
                         .Where(ct => ct.MaDonHang == orderId)
                         .Select(ct => new
