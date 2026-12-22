@@ -9,741 +9,62 @@
 
 namespace BOTANICA_Web
 {
-
-
     public partial class Admin
     {
-
-        /// <summary>
-        /// form1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-
-        /// <summary>
-        /// lblAdminName control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAdminName;
-
-        /// <summary>
-        /// btnLogout control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnLogout;
-
-        /// <summary>
-        /// pnlAdminAlert control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlAdminAlert;
-
-        /// <summary>
-        /// lblAdminAlert control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAdminAlert;
 
-        /// <summary>
-        /// tabOverview control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabOverview;
-
-        /// <summary>
-        /// tabProducts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabProducts;
-
-        /// <summary>
-        /// tabCategories control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton tabCategories;
-
-        /// <summary>
-        /// tabOrders control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabOrders;
-
-        /// <summary>
-        /// tabPromos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabPromos;
-
-        /// <summary>
-        /// tabReviews control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabReviews;
-
-        /// <summary>
-        /// tabAccounts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton tabAccounts;
+        protected global::System.Web.UI.WebControls.LinkButton tabSystem;
 
-        /// <summary>
-        /// pnlTabOverview control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
+        // Tab 1: Overview
         protected global::System.Web.UI.WebControls.Panel pnlTabOverview;
-
-        /// <summary>
-        /// lblRevenue control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblRevenue;
-
-        /// <summary>
-        /// lblOrderCount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblOrderCount;
-
-        /// <summary>
-        /// lblProductCount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblLowStockCount;
         protected global::System.Web.UI.WebControls.Label lblProductCount;
-
-        /// <summary>
-        /// lblAccountCount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblAccountCount;
-
-        /// <summary>
-        /// rptRevenueChart control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptRevenueChart;
-
-        /// <summary>
-        /// lblNoChartData control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNoChartData;
-
-        /// <summary>
-        /// gvTopProducts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvTopProducts;
-
-        /// <summary>
-        /// pnlTabProducts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabProducts;
-
-        /// <summary>
-        /// lblProductFormTitle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProductFormTitle;
-
-        /// <summary>
-        /// hfProductId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfProductId;
-
-        /// <summary>
-        /// hfOldImage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfOldImage;
-
-        /// <summary>
-        /// txtTenSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTenSP;
-
-        /// <summary>
-        /// ddlDanhMuc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDanhMuc;
-
-        /// <summary>
-        /// txtGiaBan control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiaBan;
-
-        /// <summary>
-        /// txtGiaGoc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiaGoc;
-
-        /// <summary>
-        /// txtSoLuong control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSoLuong;
-
-        /// <summary>
-        /// txtKichThuoc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtKichThuoc;
-
-        /// <summary>
-        /// txtMoTaSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMoTaSP;
-
-        /// <summary>
-        /// txtHuongDanSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtHuongDanSP;
-
-        /// <summary>
-        /// fuAnhSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.FileUpload fuAnhSP;
-
-        /// <summary>
-        /// chkSPTrangThai control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkSPTrangThai;
-
-        /// <summary>
-        /// chkLaSanPhamMoi control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkLaSanPhamMoi;
-
-        /// <summary>
-        /// btnSaveProduct control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveProduct;
-
-        /// <summary>
-        /// btnResetProduct control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnResetProduct;
-
-        /// <summary>
-        /// previewBox control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl previewBox;
-
-        /// <summary>
-        /// imgPreview control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Image imgPreview;
-
-        /// <summary>
-        /// txtSearchSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchSP;
-
-        /// <summary>
-        /// ddlFilterDM control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlFilterDM;
-
-        /// <summary>
-        /// btnFilterSP control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFilterSP;
-
-        /// <summary>
-        /// gvProducts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvProducts;
-
-        /// <summary>
-        /// pnlTabCategories control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabCategories;
-
-        /// <summary>
-        /// lblCatFormTitle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCatFormTitle;
-
-        /// <summary>
-        /// hfCatId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfCatId;
-
-        /// <summary>
-        /// txtTenDM control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTenDM;
-
-        /// <summary>
-        /// txtMoTaDM control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMoTaDM;
-
-        /// <summary>
-        /// chkDMTrangThai control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkDMTrangThai;
-
-        /// <summary>
-        /// btnSaveCategory control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveCategory;
-
-        /// <summary>
-        /// btnResetCategory control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnResetCategory;
-
-        /// <summary>
-        /// gvCategories control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvCategories;
-
-        /// <summary>
-        /// pnlTabOrders control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabOrders;
-
-        /// <summary>
-        /// txtSearchOrder control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchOrder;
-
-        /// <summary>
-        /// ddlFilterOrderStatus control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlFilterOrderStatus;
-
-        /// <summary>
-        /// btnFilterOrder control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFilterOrder;
-
-        /// <summary>
-        /// gvOrders control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvOrders;
-
-        /// <summary>
-        /// pnlOrderDetail control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlOrderDetail;
-
-        /// <summary>
-        /// lblDetailOrderId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDetailOrderId;
-
-        /// <summary>
-        /// lblDetailAddress control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDetailAddress;
-
-        /// <summary>
-        /// gvOrderDetails control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvOrderDetails;
-
-        /// <summary>
-        /// pnlTabPromos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabPromos;
-
-        /// <summary>
-        /// hfPromoId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfPromoId;
-
-        /// <summary>
-        /// txtMaCode control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMaCode;
-
-        /// <summary>
-        /// txtTenKM control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTenKM;
-
-        /// <summary>
-        /// ddlLoaiGiam control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlLoaiGiam;
-
-        /// <summary>
-        /// txtGiaTriGiam control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiaTriGiam;
-
-        /// <summary>
-        /// txtDonToiThieu control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDonToiThieu;
-
-        /// <summary>
-        /// txtSoLuongMa control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSoLuongMa;
-
-        /// <summary>
-        /// txtNgayBD control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNgayBD;
-
-        /// <summary>
-        /// txtNgayKT control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNgayKT;
-
-        /// <summary>
-        /// chkKMTrangThai control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkKMTrangThai;
-
-        /// <summary>
-        /// btnSavePromo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSavePromo;
-
-        /// <summary>
-        /// btnResetPromo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnResetPromo;
-
-        /// <summary>
-        /// gvPromos control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvPromos;
-
-        /// <summary>
-        /// pnlTabReviews control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabReviews;
-
-        /// <summary>
-        /// gvReviews control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvReviews;
-
-        /// <summary>
-        /// pnlTabAccounts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlTabAccounts;
-
-        /// <summary>
-        /// txtSearchAcc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSearchAcc;
-
-        /// <summary>
-        /// btnFilterAcc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnFilterAcc;
-
-        /// <summary>
-        /// gvAccounts control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvAccounts;
-
         protected global::System.Web.UI.WebControls.DropDownList ddlChartYear;
+        protected global::System.Web.UI.WebControls.TextBox txtRevFrom;
+        protected global::System.Web.UI.WebControls.TextBox txtRevTo;
+        protected global::System.Web.UI.WebControls.Button btnFilterRevenue;
+        protected global::System.Web.UI.WebControls.Button btnExportRevenue;
+        protected global::System.Web.UI.WebControls.Repeater rptRevenueChart;
+        protected global::System.Web.UI.WebControls.Label lblNoChartData;
+        protected global::System.Web.UI.WebControls.GridView gvTopProducts;
+        protected global::System.Web.UI.WebControls.GridView gvRevByCategory;
+        protected global::System.Web.UI.WebControls.GridView gvRevByPayment;
+
+        // Tab 2: Products
+        protected global::System.Web.UI.WebControls.Panel pnlTabProducts;
+        protected global::System.Web.UI.WebControls.Panel pnlStockWarning;
+        protected global::System.Web.UI.WebControls.Label lblStockWarningText;
+        protected global::System.Web.UI.WebControls.Label lblProductFormTitle;
+        protected global::System.Web.UI.WebControls.HiddenField hfProductId;
+        protected global::System.Web.UI.WebControls.HiddenField hfOldImage;
+        protected global::System.Web.UI.WebControls.TextBox txtTenSP;
+        protected global::System.Web.UI.WebControls.DropDownList ddlDanhMuc;
+        protected global::System.Web.UI.WebControls.TextBox txtGiaBan;
+        protected global::System.Web.UI.WebControls.TextBox txtGiaGoc;
+        protected global::System.Web.UI.WebControls.TextBox txtSoLuong;
+        protected global::System.Web.UI.WebControls.TextBox txtKichThuoc;
+        protected global::System.Web.UI.WebControls.TextBox txtMoTaSP;
+        protected global::System.Web.UI.WebControls.TextBox txtHuongDanSP;
+        protected global::System.Web.UI.WebControls.FileUpload fuAnhSP;
+        protected global::System.Web.UI.WebControls.CheckBox chkSPTrangThai;
+        protected global::System.Web.UI.WebControls.CheckBox chkLaSanPhamMoi;
+        protected global::System.Web.UI.WebControls.Button btnSaveProduct;
+        protected global::System.Web.UI.WebControls.Button btnResetProduct;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl previewBox;
+        protected global::System.Web.UI.WebControls.Image imgPreview;
         protected global::System.Web.UI.WebControls.Panel pnlProductGallery;
         protected global::System.Web.UI.WebControls.Label lblGalleryProdId;
         protected global::System.Web.UI.WebControls.FileUpload fuGalleryImg;
@@ -751,29 +72,80 @@ namespace BOTANICA_Web
         protected global::System.Web.UI.WebControls.CheckBox chkGalleryMain;
         protected global::System.Web.UI.WebControls.Button btnAddGalleryImg;
         protected global::System.Web.UI.WebControls.GridView gvProductGallery;
-        protected global::System.Web.UI.WebControls.HiddenField hfOldCatImage;
-        protected global::System.Web.UI.WebControls.FileUpload fuAnhDM;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchSP;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterDM;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterStock;
+        protected global::System.Web.UI.WebControls.Button btnFilterSP;
+        protected global::System.Web.UI.WebControls.GridView gvProducts;
+
+        // Tab 3: Orders
+        protected global::System.Web.UI.WebControls.Panel pnlTabOrders;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchOrder;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterOrderStatus;
+        protected global::System.Web.UI.WebControls.Button btnFilterOrder;
         protected global::System.Web.UI.WebControls.Button btnExportOrders;
+        protected global::System.Web.UI.WebControls.GridView gvOrders;
+        protected global::System.Web.UI.WebControls.Panel pnlOrderDetail;
+        protected global::System.Web.UI.WebControls.Label lblDetailOrderId;
         protected global::System.Web.UI.WebControls.Label lblDetailReceiver;
+        protected global::System.Web.UI.WebControls.Label lblDetailAddress;
         protected global::System.Web.UI.WebControls.Label lblDetailNote;
+        protected global::System.Web.UI.WebControls.GridView gvOrderDetails;
         protected global::System.Web.UI.WebControls.Label lblDetailSubTotal;
         protected global::System.Web.UI.WebControls.Label lblDetailPromoCode;
         protected global::System.Web.UI.WebControls.Label lblDetailDiscount;
         protected global::System.Web.UI.WebControls.Label lblDetailShipFee;
         protected global::System.Web.UI.WebControls.Label lblDetailTotal;
+        protected global::System.Web.UI.WebControls.TextBox txtEditOrderName;
+        protected global::System.Web.UI.WebControls.TextBox txtEditOrderPhone;
+        protected global::System.Web.UI.WebControls.TextBox txtEditOrderAddr;
+        protected global::System.Web.UI.WebControls.TextBox txtEditOrderShipFee;
+        protected global::System.Web.UI.WebControls.TextBox txtEditOrderNote;
+        protected global::System.Web.UI.WebControls.Button btnUpdateOrderShipping;
         protected global::System.Web.UI.WebControls.Label lblDetailPayMethod;
         protected global::System.Web.UI.WebControls.Label lblDetailPayStatus;
         protected global::System.Web.UI.WebControls.Label lblDetailPayDate;
         protected global::System.Web.UI.WebControls.DropDownList ddlPayStatusUpdate;
         protected global::System.Web.UI.WebControls.TextBox txtPayTransCode;
         protected global::System.Web.UI.WebControls.Button btnUpdatePayment;
+
+        // Tab 5: Promos
+        protected global::System.Web.UI.WebControls.Panel pnlTabPromos;
+        protected global::System.Web.UI.WebControls.HiddenField hfPromoId;
+        protected global::System.Web.UI.WebControls.TextBox txtMaCode;
+        protected global::System.Web.UI.WebControls.TextBox txtTenKM;
+        protected global::System.Web.UI.WebControls.DropDownList ddlLoaiGiam;
+        protected global::System.Web.UI.WebControls.TextBox txtGiaTriGiam;
+        protected global::System.Web.UI.WebControls.TextBox txtDonToiThieu;
+        protected global::System.Web.UI.WebControls.TextBox txtSoLuongMa;
+        protected global::System.Web.UI.WebControls.TextBox txtNgayBD;
+        protected global::System.Web.UI.WebControls.TextBox txtNgayKT;
+        protected global::System.Web.UI.WebControls.CheckBox chkKMTrangThai;
+        protected global::System.Web.UI.WebControls.Button btnSavePromo;
+        protected global::System.Web.UI.WebControls.Button btnResetPromo;
         protected global::System.Web.UI.WebControls.TextBox txtSearchPromo;
         protected global::System.Web.UI.WebControls.DropDownList ddlFilterPromo;
         protected global::System.Web.UI.WebControls.Button btnFilterPromo;
+        protected global::System.Web.UI.WebControls.GridView gvPromos;
+
+        // Tab 6: Reviews
+        protected global::System.Web.UI.WebControls.Panel pnlTabReviews;
         protected global::System.Web.UI.WebControls.TextBox txtSearchReview;
         protected global::System.Web.UI.WebControls.DropDownList ddlFilterStars;
         protected global::System.Web.UI.WebControls.DropDownList ddlFilterReviewStatus;
         protected global::System.Web.UI.WebControls.Button btnFilterReview;
+        protected global::System.Web.UI.WebControls.GridView gvReviews;
+        protected global::System.Web.UI.WebControls.Panel pnlReplyReview;
+        protected global::System.Web.UI.WebControls.HiddenField hfReplyReviewId;
+        protected global::System.Web.UI.WebControls.Label lblReplyReviewId;
+        protected global::System.Web.UI.WebControls.TextBox txtReplyReviewContent;
+        protected global::System.Web.UI.WebControls.Button btnSaveReviewReply;
+        protected global::System.Web.UI.WebControls.Button btnCancelReviewReply;
+
+        // Tab 7: Accounts
+        protected global::System.Web.UI.WebControls.Panel pnlTabAccounts;
+        protected global::System.Web.UI.WebControls.Label lblAccFormTitle;
+        protected global::System.Web.UI.WebControls.HiddenField hfEditAccId;
         protected global::System.Web.UI.WebControls.TextBox txtNewAccName;
         protected global::System.Web.UI.WebControls.TextBox txtNewAccUser;
         protected global::System.Web.UI.WebControls.TextBox txtNewAccEmail;
@@ -782,5 +154,35 @@ namespace BOTANICA_Web
         protected global::System.Web.UI.WebControls.TextBox txtNewAccAddress;
         protected global::System.Web.UI.WebControls.TextBox txtNewAccPass;
         protected global::System.Web.UI.WebControls.Button btnCreateAccount;
+        protected global::System.Web.UI.WebControls.Button btnResetAccForm;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchAcc;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterAccRole;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterAccStatus;
+        protected global::System.Web.UI.WebControls.Button btnFilterAcc;
+        protected global::System.Web.UI.WebControls.GridView gvAccounts;
+        protected global::System.Web.UI.WebControls.Panel pnlAccountDetail;
+        protected global::System.Web.UI.WebControls.Label lblAccDetailName;
+        protected global::System.Web.UI.WebControls.GridView gvAccAddresses;
+        protected global::System.Web.UI.WebControls.GridView gvAccOrders;
+
+        // Tab 8: System (Profile, Contacts, Audit Log)
+        protected global::System.Web.UI.WebControls.Panel pnlTabSystem;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminHoTen;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminEmail;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminPhone;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminAddress;
+        protected global::System.Web.UI.WebControls.Button btnSaveAdminProfile;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminOldPass;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminNewPass;
+        protected global::System.Web.UI.WebControls.TextBox txtAdminConfirmPass;
+        protected global::System.Web.UI.WebControls.Button btnChangeAdminPass;
+        protected global::System.Web.UI.WebControls.GridView gvContacts;
+        protected global::System.Web.UI.WebControls.Panel pnlReplyContact;
+        protected global::System.Web.UI.WebControls.HiddenField hfContactId;
+        protected global::System.Web.UI.WebControls.Label lblContactReplyId;
+        protected global::System.Web.UI.WebControls.TextBox txtContactReplyText;
+        protected global::System.Web.UI.WebControls.Button btnSaveContactReply;
+        protected global::System.Web.UI.WebControls.Button btnCancelContactReply;
+        protected global::System.Web.UI.WebControls.GridView gvAuditLogs;
     }
 }

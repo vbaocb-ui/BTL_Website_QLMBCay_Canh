@@ -1,11 +1,13 @@
 using System;
 using System.Linq;
+using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
 
 namespace BOTANICA_Web
 {
     public partial class Login : System.Web.UI.Page
     {
+        /// <summary>Chuyển sang giao diện Đăng ký tài khoản mới.</summary>
         protected void btnShowRegister_Click(object sender, EventArgs e)
         {
             pnlMessage.Visible = false;
@@ -14,14 +16,17 @@ namespace BOTANICA_Web
             pnlRegister.Visible = true;
         }
 
+        /// <summary>Chuyển sang giao diện Quên mật khẩu.</summary>
         protected void btnShowForgot_Click(object sender, EventArgs e)
         {
             pnlMessage.Visible = false;
             pnlLogin.Visible = false;
             pnlRegister.Visible = false;
             pnlForgot.Visible = true;
+            pnlOtpStep.Visible = false;
         }
 
+        /// <summary>Quay lại giao diện Đăng nhập.</summary>
         protected void btnBackToLogin_Click(object sender, EventArgs e)
         {
             pnlMessage.Visible = false;
@@ -30,6 +35,7 @@ namespace BOTANICA_Web
             pnlLogin.Visible = true;
         }
 
+        /// <summary>Xác thực đăng nhập, gộp giỏ hàng Session vào SQL và điều hướng theo vai trò.</summary>
         protected void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -70,6 +76,16 @@ namespace BOTANICA_Web
                     Session["TenDangNhap"] = tk.TenDangNhap;
                     Session["VaiTro"] = tk.VaiTro;
 
+                    // Gộp giỏ hàng tạm (Session) vào CSDL SQL Server
+                    CartHelper.MergeSessionCartToDatabase(tk.MaTaiKhoan);
+
+                    string returnUrl = Request.QueryString["returnUrl"];
+                    if (!string.IsNullOrEmpty(returnUrl) && !returnUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Response.Redirect(returnUrl);
+                        return;
+                    }
+
                     if (string.Equals(tk.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase))
                         Response.Redirect("Admin.aspx");
                     else
@@ -82,6 +98,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Đăng ký tài khoản khách hàng mới vào CSDL SQL Server.</summary>
         protected void btnRegister_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtRegName.Text) ||
@@ -137,14 +154,61 @@ namespace BOTANICA_Web
             }
         }
 
-        protected void btnResetPass_Click(object sender, EventArgs e)
+        /// <summary>Kiểm tra thông tin tài khoản và tạo mã OTP 6 số để khôi phục mật khẩu.</summary>
+        protected void btnSendOtp_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtForgotUser.Text) ||
                 string.IsNullOrWhiteSpace(txtForgotEmail.Text) ||
-                string.IsNullOrWhiteSpace(txtForgotPhone.Text) ||
-                string.IsNullOrWhiteSpace(txtForgotNewPass.Text))
+                string.IsNullOrWhiteSpace(txtForgotPhone.Text))
             {
-                ShowError("Vui lòng nhập đầy đủ thông tin xác minh và mật khẩu mới.");
+                ShowError("Vui lòng nhập đầy đủ Tên đăng nhập, Email và Số điện thoại.");
+                return;
+            }
+
+            using (var db = new ModelCayCanh())
+            {
+                string user = txtForgotUser.Text.Trim();
+                string email = txtForgotEmail.Text.Trim();
+                string phone = txtForgotPhone.Text.Trim();
+
+                var tk = db.TaiKhoan.FirstOrDefault(t =>
+                    t.TenDangNhap == user &&
+                    t.Email == email &&
+                    t.SoDienThoai == phone);
+
+                if (tk == null)
+                {
+                    ShowError("Thông tin xác minh không khớp với tài khoản nào.");
+                    return;
+                }
+
+                string otp = new Random().Next(100000, 999999).ToString();
+                Session["ResetOtpCode"] = otp;
+                Session["ResetOtpUser"] = user;
+                Session["ResetOtpExpire"] = DateTime.Now.AddMinutes(5);
+
+                pnlOtpStep.Visible = true;
+                ShowSuccess($"Mã OTP xác thực đã được gửi tới {email} (Mã test hệ thống: {otp}, hiệu lực 5 phút).");
+            }
+        }
+
+        /// <summary>Xác minh mã OTP và cập nhật mật khẩu mới cho tài khoản.</summary>
+        protected void btnResetPass_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtForgotOtp.Text) || string.IsNullOrWhiteSpace(txtForgotNewPass.Text))
+            {
+                ShowError("Vui lòng nhập mã OTP và mật khẩu mới.");
+                return;
+            }
+
+            string savedOtp = Session["ResetOtpCode"]?.ToString();
+            string savedUser = Session["ResetOtpUser"]?.ToString();
+            DateTime? expire = Session["ResetOtpExpire"] as DateTime?;
+
+            if (string.IsNullOrEmpty(savedOtp) || !expire.HasValue || DateTime.Now > expire.Value ||
+                txtForgotOtp.Text.Trim() != savedOtp || txtForgotUser.Text.Trim() != savedUser)
+            {
+                ShowError("Mã OTP không chính xác hoặc đã hết hạn.");
                 return;
             }
 
@@ -152,27 +216,24 @@ namespace BOTANICA_Web
             {
                 using (var db = new ModelCayCanh())
                 {
-                    string user = txtForgotUser.Text.Trim();
-                    string email = txtForgotEmail.Text.Trim();
-                    string phone = txtForgotPhone.Text.Trim();
-
-                    var tk = db.TaiKhoan.FirstOrDefault(t =>
-                        t.TenDangNhap == user &&
-                        t.Email == email &&
-                        t.SoDienThoai == phone);
-
+                    var tk = db.TaiKhoan.FirstOrDefault(t => t.TenDangNhap == savedUser);
                     if (tk == null)
                     {
-                        ShowError("Thông tin xác minh không khớp với tài khoản nào.");
+                        ShowError("Không tìm thấy tài khoản.");
                         return;
                     }
 
                     tk.MatKhau = txtForgotNewPass.Text.Trim();
                     db.SaveChanges();
 
+                    Session.Remove("ResetOtpCode");
+                    Session.Remove("ResetOtpUser");
+                    Session.Remove("ResetOtpExpire");
+
                     pnlForgot.Visible = false;
+                    pnlOtpStep.Visible = false;
                     pnlLogin.Visible = true;
-                    txtUsername.Text = user;
+                    txtUsername.Text = savedUser;
                     ShowSuccess("Đặt lại mật khẩu thành công! Hãy đăng nhập với mật khẩu mới.");
                 }
             }
@@ -182,6 +243,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Hiển thị thông báo lỗi trên giao diện đăng nhập.</summary>
         private void ShowError(string msg)
         {
             pnlMessage.Visible = true;
@@ -189,6 +251,7 @@ namespace BOTANICA_Web
             lblMessage.Text = msg;
         }
 
+        /// <summary>Hiển thị thông báo thành công trên giao diện đăng nhập.</summary>
         private void ShowSuccess(string msg)
         {
             pnlMessage.Visible = true;

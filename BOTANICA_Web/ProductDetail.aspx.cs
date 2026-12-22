@@ -1,6 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Web.UI.WebControls;
+using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
 
 namespace BOTANICA_Web
@@ -8,15 +9,19 @@ namespace BOTANICA_Web
     public partial class ProductDetail : System.Web.UI.Page
     {
         private int ProductId => int.TryParse(Request.QueryString["id"], out int id) ? id : 0;
+        private int CurrentUserId => Session["MaTaiKhoan"] != null ? Convert.ToInt32(Session["MaTaiKhoan"]) : 0;
 
+        /// <summary>Tải chi tiết sản phẩm và cập nhật số lượng giỏ hàng trên header.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 LoadDetail();
             }
+            lblCartCount.Text = CartHelper.GetCartCount().ToString();
         }
 
+        /// <summary>Truy vấn và hiển thị thông tin sản phẩm, thư viện ảnh, đánh giá và sản phẩm liên quan.</summary>
         private void LoadDetail()
         {
             if (ProductId <= 0)
@@ -25,6 +30,8 @@ namespace BOTANICA_Web
                 pnlNotFound.Visible = true;
                 return;
             }
+
+            var replies = AppDataStore.GetReviewRepliesMap();
 
             using (var db = new ModelCayCanh())
             {
@@ -58,10 +65,23 @@ namespace BOTANICA_Web
                     .OrderByDescending(dg => dg.NgayDanhGia)
                     .Select(dg => new
                     {
+                        dg.MaDanhGia,
+                        dg.MaTaiKhoan,
                         dg.TaiKhoan.HoTen,
                         dg.SoSao,
                         dg.NhanXet,
                         dg.NgayDanhGia
+                    })
+                    .ToList()
+                    .Select(dg => new
+                    {
+                        dg.MaDanhGia,
+                        dg.HoTen,
+                        dg.SoSao,
+                        dg.NhanXet,
+                        dg.NgayDanhGia,
+                        IsMine = (CurrentUserId > 0 && dg.MaTaiKhoan == CurrentUserId),
+                        AdminReply = replies.ContainsKey(dg.MaDanhGia) ? replies[dg.MaDanhGia].ReplyText : ""
                     })
                     .ToList();
 
@@ -98,8 +118,10 @@ namespace BOTANICA_Web
             }
         }
 
-        protected void btnAddCart_Click(object sender, EventArgs e)
+        /// <summary>Thêm sản phẩm hiện tại (kèm số lượng và tùy chọn chậu) vào giỏ hàng.</summary>
+        private bool AddCurrentProductToCart(out int addedQty)
         {
+            addedQty = 0;
             if (!int.TryParse(txtQty.Text.Trim(), out int qty) || qty <= 0) qty = 1;
 
             using (var db = new ModelCayCanh())
@@ -109,61 +131,42 @@ namespace BOTANICA_Web
                 {
                     lblCartMsg.CssClass = "small text-danger d-block mt-2";
                     lblCartMsg.Text = "Sản phẩm tạm hết hàng.";
-                    return;
+                    return false;
                 }
 
-                if (qty > sp.SoLuong) qty = sp.SoLuong;
+                qty = Math.Min(qty, sp.SoLuong);
+                CartHelper.AddOrUpdateCartItem(ProductId, qty);
 
-                if (Session["MaTaiKhoan"] == null)
-                {
-                    var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
-                    var existing = cart.FirstOrDefault(x => x.MaSanPham == ProductId);
-                    if (existing != null)
-                        existing.SoLuong = Math.Min(sp.SoLuong, existing.SoLuong + qty);
-                    else
-                        cart.Add(new CartItem
-                        {
-                            MaSanPham = sp.MaSanPham,
-                            TenSanPham = sp.TenSanPham,
-                            GiaBan = sp.GiaBan,
-                            SoLuong = qty
-                        });
-                    Session["Cart"] = cart;
-                }
-                else
-                {
-                    int maTk = Convert.ToInt32(Session["MaTaiKhoan"]);
-                    var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTk);
-                    if (gh == null)
-                    {
-                        gh = new GioHang { MaTaiKhoan = maTk, NgayCapNhat = DateTime.Now };
-                        db.GioHang.Add(gh);
-                        db.SaveChanges();
-                    }
+                if (ddlVariant.SelectedIndex > 0)
+                    Session["CartVariantNote"] = $"{sp.TenSanPham}: {ddlVariant.SelectedValue}";
 
-                    var ct = db.ChiTietGioHang.FirstOrDefault(c => c.MaGioHang == gh.MaGioHang && c.MaSanPham == ProductId);
-                    if (ct != null)
-                        ct.SoLuong = Math.Min(sp.SoLuong, ct.SoLuong + qty);
-                    else
-                        db.ChiTietGioHang.Add(new ChiTietGioHang
-                        {
-                            MaGioHang = gh.MaGioHang,
-                            MaSanPham = ProductId,
-                            SoLuong = qty,
-                            NgayThem = DateTime.Now
-                        });
-                    gh.NgayCapNhat = DateTime.Now;
-                    db.SaveChanges();
-                }
-
-                lblCartMsg.CssClass = "small text-success d-block mt-2";
-                lblCartMsg.Text = $"Đã thêm {qty} sản phẩm vào giỏ hàng!";
+                addedQty = qty;
+                lblCartCount.Text = CartHelper.GetCartCount().ToString();
+                return true;
             }
         }
 
+        /// <summary>Xử lý nút Thêm vào giỏ hàng.</summary>
+        protected void btnAddCart_Click(object sender, EventArgs e)
+        {
+            if (AddCurrentProductToCart(out int qty))
+            {
+                lblCartMsg.CssClass = "small text-success d-block mt-2";
+                lblCartMsg.Text = $"Đã thêm {qty} sản phẩm ({ddlVariant.SelectedValue}) vào giỏ hàng!";
+            }
+        }
+
+        /// <summary>Thêm sản phẩm vào giỏ và chuyển thẳng sang trang Giỏ hàng/Thanh toán.</summary>
+        protected void btnBuyNow_Click(object sender, EventArgs e)
+        {
+            if (AddCurrentProductToCart(out _))
+                Response.Redirect("Cart.aspx");
+        }
+
+        /// <summary>Gửi mới hoặc cập nhật đánh giá sản phẩm (yêu cầu đã mua và hoàn thành đơn hàng).</summary>
         protected void btnSubmitReview_Click(object sender, EventArgs e)
         {
-            if (Session["MaTaiKhoan"] == null)
+            if (CurrentUserId <= 0)
             {
                 lblReviewMsg.CssClass = "small text-danger d-block mt-2";
                 lblReviewMsg.Text = "Vui lòng đăng nhập để gửi đánh giá.";
@@ -177,26 +180,96 @@ namespace BOTANICA_Web
                 return;
             }
 
-            int maTk = Convert.ToInt32(Session["MaTaiKhoan"]);
             byte stars = byte.Parse(ddlStars.SelectedValue);
 
             using (var db = new ModelCayCanh())
             {
-                db.DanhGia.Add(new DanhGia
+                if (int.TryParse(hfEditReviewId.Value, out int editId) && editId > 0)
                 {
-                    MaTaiKhoan = maTk,
-                    MaSanPham = ProductId,
-                    SoSao = stars,
-                    NhanXet = txtComment.Text.Trim(),
-                    NgayDanhGia = DateTime.Now,
-                    TrangThaiHienThi = true
-                });
-                db.SaveChanges();
+                    var dg = db.DanhGia.FirstOrDefault(r => r.MaDanhGia == editId && r.MaTaiKhoan == CurrentUserId);
+                    if (dg != null)
+                    {
+                        dg.SoSao = stars;
+                        dg.NhanXet = txtComment.Text.Trim();
+                        dg.NgayDanhGia = DateTime.Now;
+                        db.SaveChanges();
+                        lblReviewMsg.CssClass = "small text-success d-block mt-2";
+                        lblReviewMsg.Text = "Đã cập nhật đánh giá của bạn!";
+                    }
+                    hfEditReviewId.Value = string.Empty;
+                    btnSubmitReview.Text = "Gửi đánh giá";
+                    btnCancelEditReview.Visible = false;
+                }
+                else
+                {
+                    bool hasPurchased = db.DonHang.Any(d =>
+                        d.MaTaiKhoan == CurrentUserId &&
+                        d.TrangThai == "Đã hoàn thành" &&
+                        d.ChiTietDonHang.Any(ct => ct.MaSanPham == ProductId));
+
+                    if (!hasPurchased)
+                    {
+                        lblReviewMsg.CssClass = "small text-danger d-block mt-2";
+                        lblReviewMsg.Text = "Chỉ khách hàng đã mua và hoàn thành đơn hàng chứa sản phẩm này mới có thể đánh giá.";
+                        return;
+                    }
+
+                    db.DanhGia.Add(new DanhGia
+                    {
+                        MaTaiKhoan = CurrentUserId,
+                        MaSanPham = ProductId,
+                        SoSao = stars,
+                        NhanXet = txtComment.Text.Trim(),
+                        NgayDanhGia = DateTime.Now,
+                        TrangThaiHienThi = true
+                    });
+                    db.SaveChanges();
+                    lblReviewMsg.CssClass = "small text-success d-block mt-2";
+                    lblReviewMsg.Text = "Cảm ơn bạn đã gửi đánh giá!";
+                }
             }
 
             txtComment.Text = string.Empty;
-            lblReviewMsg.CssClass = "small text-success d-block mt-2";
-            lblReviewMsg.Text = "Cảm ơn bạn đã gửi đánh giá!";
+            LoadDetail();
+        }
+
+        /// <summary>Hủy chế độ sửa đánh giá đang chọn.</summary>
+        protected void btnCancelEditReview_Click(object sender, EventArgs e)
+        {
+            hfEditReviewId.Value = string.Empty;
+            txtComment.Text = string.Empty;
+            btnSubmitReview.Text = "Gửi đánh giá";
+            btnCancelEditReview.Visible = false;
+        }
+
+        /// <summary>Xử lý nút Sửa hoặc Xóa đánh giá của chính khách hàng đang đăng nhập.</summary>
+        protected void rptReviews_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (CurrentUserId <= 0 || !int.TryParse(e.CommandArgument.ToString(), out int reviewId)) return;
+
+            using (var db = new ModelCayCanh())
+            {
+                var dg = db.DanhGia.FirstOrDefault(r => r.MaDanhGia == reviewId && r.MaTaiKhoan == CurrentUserId);
+                if (dg == null) return;
+
+                if (e.CommandName == "EditMyReview")
+                {
+                    hfEditReviewId.Value = dg.MaDanhGia.ToString();
+                    ddlStars.SelectedValue = dg.SoSao.ToString();
+                    txtComment.Text = dg.NhanXet;
+                    btnSubmitReview.Text = "Lưu sửa";
+                    btnCancelEditReview.Visible = true;
+                    return;
+                }
+                else if (e.CommandName == "DeleteMyReview")
+                {
+                    db.DanhGia.Remove(dg);
+                    db.SaveChanges();
+                    AppDataStore.SaveReviewReply(reviewId, "Admin", string.Empty);
+                    lblReviewMsg.CssClass = "small text-success d-block mt-2";
+                    lblReviewMsg.Text = "Đã xóa đánh giá của bạn.";
+                }
+            }
             LoadDetail();
         }
     }
