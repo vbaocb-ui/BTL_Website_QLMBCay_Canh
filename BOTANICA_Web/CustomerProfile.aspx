@@ -12,13 +12,16 @@
 <body class="bg-light">
     <form id="form1" runat="server">
         <div class="container py-4">
-            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-2 border-bottom">
                 <div>
                     <h3 class="fw-bold text-success mb-0">TÀI KHOẢN CÁ NHÂN &amp; LỊCH SỬ ĐƠN HÀNG</h3>
                     <small class="text-muted">Quản lý thông tin, sổ địa chỉ giao hàng và theo dõi đơn đặt hàng</small>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="Default.aspx" class="btn btn-outline-success btn-sm">Cửa hàng</a>
+                    <a href="Cart.aspx" class="btn btn-success btn-sm">
+                        &#128722; Giỏ hàng <asp:Label ID="lblCartCount" runat="server" CssClass="badge bg-warning text-dark ms-1" Text="0"></asp:Label>
+                    </a>
                     <asp:Button ID="btnLogout" runat="server" Text="Đăng xuất" OnClick="btnLogout_Click" CssClass="btn btn-danger btn-sm" />
                 </div>
             </div>
@@ -133,6 +136,7 @@
                         <asp:TemplateField HeaderText="Thao tác">
                             <ItemTemplate>
                                 <asp:Button runat="server" Text="Chi tiết" CommandName="ViewDetail" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-info me-1" />
+                                <asp:Button runat="server" Text="Mua lại" CommandName="ReOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-success me-1" />
                                 <asp:Button runat="server" Text="Hủy đơn" CommandName="CancelMyOrder" CommandArgument='<%# Eval("MaDonHang") %>'
                                     Visible='<%# Eval("TrangThai").ToString() == "Chờ xác nhận" %>'
                                     OnClientClick="return confirm('Bạn chắc chắn muốn hủy đơn hàng này?');"

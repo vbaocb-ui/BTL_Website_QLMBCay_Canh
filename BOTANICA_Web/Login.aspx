@@ -60,18 +60,24 @@
                         </div>
                     </asp:Panel>
 
-                    <!-- Panel Quên mật khẩu -->
+                    <!-- Panel Quên mật khẩu (có xác thực OTP) -->
                     <asp:Panel ID="pnlForgot" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4">
                         <h4 class="fw-bold text-success mb-2">Khôi phục mật khẩu</h4>
-                        <p class="small text-muted mb-3">Nhập đúng Tên đăng nhập, Email và Số điện thoại đã đăng ký để đặt lại mật khẩu mới.</p>
+                        <p class="small text-muted mb-3">Bước 1: Xác minh thông tin để nhận mã OTP. Bước 2: Nhập mã OTP và mật khẩu mới.</p>
                         <div class="mb-2"><asp:TextBox ID="txtForgotUser" runat="server" CssClass="form-control" placeholder="Tên đăng nhập"></asp:TextBox></div>
                         <div class="mb-2"><asp:TextBox ID="txtForgotEmail" runat="server" CssClass="form-control" placeholder="Email đã đăng ký"></asp:TextBox></div>
                         <div class="mb-2"><asp:TextBox ID="txtForgotPhone" runat="server" CssClass="form-control" placeholder="Số điện thoại đã đăng ký"></asp:TextBox></div>
-                        <div class="mb-3"><asp:TextBox ID="txtForgotNewPass" runat="server" TextMode="Password" CssClass="form-control" placeholder="Mật khẩu mới"></asp:TextBox></div>
-                        <div class="d-grid gap-2">
-                            <asp:Button ID="btnResetPass" runat="server" Text="Đặt lại mật khẩu" OnClick="btnResetPass_Click" CssClass="btn btn-botanica w-100" />
-                            <asp:Button ID="btnBackFromForgot" runat="server" Text="Quay lại Đăng nhập" OnClick="btnBackToLogin_Click" CssClass="btn btn-outline-secondary w-100" CausesValidation="false" />
+                        <div class="mb-3">
+                            <asp:Button ID="btnSendOtp" runat="server" Text="Gửi mã OTP xác thực" OnClick="btnSendOtp_Click" CssClass="btn btn-outline-success btn-sm w-100" CausesValidation="false" />
                         </div>
+                        <asp:Panel ID="pnlOtpStep" runat="server" Visible="false">
+                            <div class="mb-2"><asp:TextBox ID="txtForgotOtp" runat="server" CssClass="form-control" placeholder="Nhập mã OTP 6 số"></asp:TextBox></div>
+                            <div class="mb-3"><asp:TextBox ID="txtForgotNewPass" runat="server" TextMode="Password" CssClass="form-control" placeholder="Mật khẩu mới"></asp:TextBox></div>
+                            <div class="d-grid gap-2 mb-2">
+                                <asp:Button ID="btnResetPass" runat="server" Text="Xác nhận đặt lại mật khẩu" OnClick="btnResetPass_Click" CssClass="btn btn-botanica w-100" />
+                            </div>
+                        </asp:Panel>
+                        <asp:Button ID="btnBackFromForgot" runat="server" Text="Quay lại Đăng nhập" OnClick="btnBackToLogin_Click" CssClass="btn btn-outline-secondary w-100" CausesValidation="false" />
                     </asp:Panel>
                 </div>
             </div>

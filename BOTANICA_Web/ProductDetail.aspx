@@ -12,9 +12,15 @@
 <body class="bg-light">
     <form id="form1" runat="server">
         <div class="container py-4">
-            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-2 border-bottom">
                 <a href="Default.aspx" class="btn btn-outline-success btn-sm">&laquo; Quay lại cửa hàng</a>
                 <h5 class="fw-bold text-success mb-0">BOTANICA GARDEN</h5>
+                <div class="d-flex gap-2">
+                    <a href="Cart.aspx" class="btn btn-success btn-sm">
+                        &#128722; Giỏ hàng <asp:Label ID="lblCartCount" runat="server" CssClass="badge bg-warning text-dark ms-1" Text="0"></asp:Label>
+                    </a>
+                    <a href="CustomerProfile.aspx" class="btn btn-outline-secondary btn-sm">Tài khoản</a>
+                </div>
             </div>
 
             <asp:Panel ID="pnlNotFound" runat="server" Visible="false" CssClass="alert alert-warning">
@@ -50,13 +56,22 @@
                                 <h6 class="fw-bold text-success">Mô tả sản phẩm</h6>
                                 <p class="text-muted small mb-0"><asp:Label ID="lblDesc" runat="server"></asp:Label></p>
                             </div>
-                            <div class="mb-4">
+                            <div class="mb-3">
                                 <h6 class="fw-bold text-success">Hướng dẫn chăm sóc</h6>
                                 <p class="text-muted small mb-0"><asp:Label ID="lblCare" runat="server"></asp:Label></p>
                             </div>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-success">Tùy chọn chậu / gói chăm sóc đi kèm</label>
+                                <asp:DropDownList ID="ddlVariant" runat="server" CssClass="form-select form-select-sm" style="max-width:340px;">
+                                    <asp:ListItem Value="Chậu tiêu chuẩn">Chậu tiêu chuẩn (Mặc định)</asp:ListItem>
+                                    <asp:ListItem Value="Chậu gốm sứ trắng cao cấp">Chậu gốm sứ trắng cao cấp (Ghi chú đơn)</asp:ListItem>
+                                    <asp:ListItem Value="Chậu đất nung kèm đĩa lót">Chậu đất nung kèm đĩa lót (Ghi chú đơn)</asp:ListItem>
+                                </asp:DropDownList>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
                                 <asp:TextBox ID="txtQty" runat="server" Text="1" TextMode="Number" CssClass="form-control" style="width:90px;"></asp:TextBox>
-                                <asp:Button ID="btnAddCart" runat="server" Text="+ Thêm vào giỏ hàng" OnClick="btnAddCart_Click" CssClass="btn btn-botanica px-4" />
+                                <asp:Button ID="btnAddCart" runat="server" Text="+ Thêm vào giỏ" OnClick="btnAddCart_Click" CssClass="btn btn-botanica px-4" />
+                                <asp:Button ID="btnBuyNow" runat="server" Text="Mua ngay" OnClick="btnBuyNow_Click" CssClass="btn btn-outline-success px-4" />
                             </div>
                             <asp:Label ID="lblCartMsg" runat="server" CssClass="small d-block mt-2"></asp:Label>
                         </div>
@@ -64,9 +79,10 @@
                 </div>
 
                 <!-- Đánh giá sản phẩm -->
-                <div class="card border-0 shadow-sm rounded-4 p-4">
-                    <h5 class="fw-bold text-success mb-3">Đánh giá từ khách hàng</h5>
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <h5 class="fw-bold text-success mb-3">Đánh giá từ khách hàng đã mua</h5>
                     <asp:Panel ID="pnlReviewForm" runat="server" CssClass="mb-4 pb-3 border-bottom">
+                        <asp:HiddenField ID="hfEditReviewId" runat="server" />
                         <div class="row g-2 align-items-end">
                             <div class="col-md-2">
                                 <label class="form-label small fw-semibold">Số sao</label>
@@ -78,26 +94,39 @@
                                     <asp:ListItem Value="1">1 sao - Rất tệ</asp:ListItem>
                                 </asp:DropDownList>
                             </div>
-                            <div class="col-md-8">
+                            <div class="col-md-7">
                                 <label class="form-label small fw-semibold">Nhận xét của bạn</label>
-                                <asp:TextBox ID="txtComment" runat="server" CssClass="form-control form-control-sm" placeholder="Chia sẻ cảm nhận về cây cảnh..."></asp:TextBox>
+                                <asp:TextBox ID="txtComment" runat="server" CssClass="form-control form-control-sm" placeholder="Chia sẻ cảm nhận về cây cảnh (chỉ áp dụng sau khi đơn đã hoàn thành)..."></asp:TextBox>
                             </div>
-                            <div class="col-md-2">
-                                <asp:Button ID="btnSubmitReview" runat="server" Text="Gửi đánh giá" OnClick="btnSubmitReview_Click" CssClass="btn btn-success btn-sm w-100" />
+                            <div class="col-md-3 d-flex gap-1">
+                                <asp:Button ID="btnSubmitReview" runat="server" Text="Gửi đánh giá" OnClick="btnSubmitReview_Click" CssClass="btn btn-success btn-sm flex-grow-1" />
+                                <asp:Button ID="btnCancelEditReview" runat="server" Text="Hủy" Visible="false" OnClick="btnCancelEditReview_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                             </div>
                         </div>
                         <asp:Label ID="lblReviewMsg" runat="server" CssClass="small d-block mt-2"></asp:Label>
                     </asp:Panel>
 
-                    <asp:Repeater ID="rptReviews" runat="server">
+                    <asp:Repeater ID="rptReviews" runat="server" OnItemCommand="rptReviews_ItemCommand">
                         <ItemTemplate>
                             <div class="border-bottom py-2">
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex justify-content-between align-items-center">
                                     <strong><%# Eval("HoTen") %></strong>
-                                    <small class="text-muted"><%# Eval("NgayDanhGia", "{0:dd/MM/yyyy}") %></small>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <small class="text-muted"><%# Eval("NgayDanhGia", "{0:dd/MM/yyyy}") %></small>
+                                        <asp:LinkButton runat="server" CommandName="EditMyReview" CommandArgument='<%# Eval("MaDanhGia") %>'
+                                            Visible='<%# Convert.ToBoolean(Eval("IsMine")) %>'
+                                            CssClass="btn btn-link btn-sm p-0 text-primary text-decoration-none" CausesValidation="false">Sửa</asp:LinkButton>
+                                        <asp:LinkButton runat="server" CommandName="DeleteMyReview" CommandArgument='<%# Eval("MaDanhGia") %>'
+                                            Visible='<%# Convert.ToBoolean(Eval("IsMine")) %>'
+                                            OnClientClick="return confirm('Xóa đánh giá của bạn?');"
+                                            CssClass="btn btn-link btn-sm p-0 text-danger text-decoration-none" CausesValidation="false">Xóa</asp:LinkButton>
+                                    </div>
                                 </div>
                                 <div class="text-warning small fw-bold mb-1"><%# Eval("SoSao") %> / 5 sao</div>
-                                <p class="mb-0 small"><%# Eval("NhanXet") %></p>
+                                <p class="mb-1 small"><%# Eval("NhanXet") %></p>
+                                <div class="p-2 bg-light rounded-3 small text-success" runat="server" visible='<%# !string.IsNullOrEmpty(Eval("AdminReply") as string) %>'>
+                                    <strong>Phản hồi từ BOTANICA:</strong> <%# Eval("AdminReply") %>
+                                </div>
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
@@ -105,7 +134,7 @@
                 </div>
 
                 <!-- Sản phẩm liên quan -->
-                <asp:Panel ID="pnlRelated" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4 mt-4">
+                <asp:Panel ID="pnlRelated" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4">
                     <h5 class="fw-bold text-success mb-3">Sản phẩm liên quan</h5>
                     <div class="row g-3">
                         <asp:Repeater ID="rptRelated" runat="server">

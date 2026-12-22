@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
+using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
 
 namespace BOTANICA_Web
@@ -32,17 +33,7 @@ namespace BOTANICA_Web
             set => ViewState["AppliedPromoId"] = value;
         }
 
-        private List<CartItem> SessionCart
-        {
-            get
-            {
-                if (Session["Cart"] == null)
-                    Session["Cart"] = new List<CartItem>();
-                return (List<CartItem>)Session["Cart"];
-            }
-            set => Session["Cart"] = value;
-        }
-
+        /// <summary>Khởi tạo trang chủ: cập nhật giao diện đăng nhập, kiểm tra SQL và tải dữ liệu.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -59,6 +50,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Kiểm tra kết nối tới SQL Server qua Entity Framework.</summary>
         private bool CheckSqlConnection()
         {
             try
@@ -78,6 +70,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Bật/tắt panel giỏ hàng nhanh bên cạnh lưới sản phẩm.</summary>
         protected void btnToggleCart_Click(object sender, EventArgs e)
         {
             bool show = !pnlCartSection.Visible;
@@ -85,12 +78,14 @@ namespace BOTANICA_Web
             productGridCol.Attributes["class"] = show ? "col-lg-8" : "col-12";
         }
 
+        /// <summary>Đóng panel giỏ hàng nhanh.</summary>
         protected void btnCloseCart_Click(object sender, EventArgs e)
         {
             pnlCartSection.Visible = false;
             productGridCol.Attributes["class"] = "col-12";
         }
 
+        /// <summary>Cập nhật các nút Đăng nhập, Tài khoản, Trang Admin theo trạng thái Session.</summary>
         private void UpdateAuthUI()
         {
             if (Session["TenDangNhap"] != null)
@@ -114,6 +109,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Tải danh sách danh mục đang hiển thị vào bộ lọc Dropdown.</summary>
         private void LoadCategories()
         {
             using (var db = new ModelCayCanh())
@@ -130,6 +126,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Tải sổ địa chỉ giao hàng đã lưu của khách hàng đang đăng nhập.</summary>
         private void LoadSavedAddresses()
         {
             if (Session["MaTaiKhoan"] == null) return;
@@ -163,6 +160,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Điền thông tin nhận hàng khi khách chọn địa chỉ từ sổ địa chỉ.</summary>
         protected void ddlSavedAddress_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (int.TryParse(ddlSavedAddress.SelectedValue, out int addrId) && addrId > 0)
@@ -175,11 +173,13 @@ namespace BOTANICA_Web
                         txtReceiverName.Text = addr.TenNguoiNhan;
                         txtReceiverPhone.Text = addr.SoDienThoaiNhan;
                         txtReceiverAddress.Text = addr.DiaChiChiTiet;
+                        BindCart();
                     }
                 }
             }
         }
 
+        /// <summary>Lọc, sắp xếp, phân trang và hiển thị danh sách sản phẩm cây cảnh.</summary>
         private void LoadProducts()
         {
             using (var db = new ModelCayCanh())
@@ -200,6 +200,19 @@ namespace BOTANICA_Web
 
                 if (decimal.TryParse(txtMaxPrice.Text.Trim(), out decimal maxP))
                     query = query.Where(sp => sp.GiaBan <= maxP);
+
+                if (chkNewOnly.Checked)
+                    query = query.Where(sp => sp.LaSanPhamMoi);
+
+                if (chkDiscountOnly.Checked)
+                    query = query.Where(sp => sp.GiaGoc != null && sp.GiaGoc > sp.GiaBan);
+
+                if (double.TryParse(ddlMinStars.SelectedValue, out double minStars) && minStars > 0)
+                {
+                    query = query.Where(sp =>
+                        sp.DanhGia.Any(dg => dg.TrangThaiHienThi) &&
+                        sp.DanhGia.Where(dg => dg.TrangThaiHienThi).Average(dg => (double)dg.SoSao) >= minStars);
+                }
 
                 switch (ddlSort.SelectedValue)
                 {
@@ -250,172 +263,70 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Tìm kiếm/lọc sản phẩm từ nút Lọc.</summary>
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             CurrentPage = 1;
             LoadProducts();
         }
 
+        /// <summary>Tải lại sản phẩm về trang 1 khi thay đổi điều kiện lọc/sắp xếp.</summary>
         protected void FilterChanged(object sender, EventArgs e)
         {
             CurrentPage = 1;
             LoadProducts();
         }
 
+        /// <summary>Chuyển về trang sản phẩm trước.</summary>
         protected void btnPrevPage_Click(object sender, EventArgs e)
         {
             CurrentPage--;
             LoadProducts();
         }
 
+        /// <summary>Chuyển sang trang sản phẩm kế tiếp.</summary>
         protected void btnNextPage_Click(object sender, EventArgs e)
         {
             CurrentPage++;
             LoadProducts();
         }
 
-        // ==================== GIỎ HÀNG (ĐỒNG BỘ SQL KHI ĐĂNG NHẬP) ====================
-        private List<CartItem> GetCurrentCart()
-        {
-            if (Session["MaTaiKhoan"] == null)
-                return SessionCart;
-
-            int maTk = Convert.ToInt32(Session["MaTaiKhoan"]);
-            using (var db = new ModelCayCanh())
-            {
-                var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTk);
-                if (gh == null) return new List<CartItem>();
-
-                return db.ChiTietGioHang
-                    .Where(ct => ct.MaGioHang == gh.MaGioHang)
-                    .Select(ct => new CartItem
-                    {
-                        MaSanPham = ct.MaSanPham,
-                        TenSanPham = ct.SanPham.TenSanPham,
-                        GiaBan = ct.SanPham.GiaBan,
-                        SoLuong = ct.SoLuong
-                    })
-                    .ToList();
-            }
-        }
-
-        private void AddOrUpdateCartItem(int productId, int delta)
-        {
-            using (var db = new ModelCayCanh())
-            {
-                var sp = db.SanPham.FirstOrDefault(p => p.MaSanPham == productId && p.TrangThai);
-                if (sp == null) return;
-
-                if (Session["MaTaiKhoan"] == null)
-                {
-                    var cart = SessionCart;
-                    var existing = cart.FirstOrDefault(x => x.MaSanPham == productId);
-                    if (existing != null)
-                    {
-                        int nextQty = existing.SoLuong + delta;
-                        if (nextQty <= 0)
-                            cart.Remove(existing);
-                        else if (nextQty <= sp.SoLuong)
-                            existing.SoLuong = nextQty;
-                    }
-                    else if (delta > 0 && sp.SoLuong > 0)
-                    {
-                        cart.Add(new CartItem
-                        {
-                            MaSanPham = sp.MaSanPham,
-                            TenSanPham = sp.TenSanPham,
-                            GiaBan = sp.GiaBan,
-                            SoLuong = 1
-                        });
-                    }
-                    SessionCart = cart;
-                }
-                else
-                {
-                    int maTk = Convert.ToInt32(Session["MaTaiKhoan"]);
-                    var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTk);
-                    if (gh == null)
-                    {
-                        gh = new GioHang { MaTaiKhoan = maTk, NgayCapNhat = DateTime.Now };
-                        db.GioHang.Add(gh);
-                        db.SaveChanges();
-                    }
-
-                    var ct = db.ChiTietGioHang.FirstOrDefault(c => c.MaGioHang == gh.MaGioHang && c.MaSanPham == productId);
-                    if (ct != null)
-                    {
-                        int nextQty = ct.SoLuong + delta;
-                        if (nextQty <= 0)
-                            db.ChiTietGioHang.Remove(ct);
-                        else if (nextQty <= sp.SoLuong)
-                            ct.SoLuong = nextQty;
-                    }
-                    else if (delta > 0 && sp.SoLuong > 0)
-                    {
-                        db.ChiTietGioHang.Add(new ChiTietGioHang
-                        {
-                            MaGioHang = gh.MaGioHang,
-                            MaSanPham = productId,
-                            SoLuong = 1,
-                            NgayThem = DateTime.Now
-                        });
-                    }
-                    gh.NgayCapNhat = DateTime.Now;
-                    db.SaveChanges();
-                }
-            }
-        }
-
-        private void RemoveCartItem(int productId)
-        {
-            if (Session["MaTaiKhoan"] == null)
-            {
-                var cart = SessionCart;
-                cart.RemoveAll(x => x.MaSanPham == productId);
-                SessionCart = cart;
-            }
-            else
-            {
-                int maTk = Convert.ToInt32(Session["MaTaiKhoan"]);
-                using (var db = new ModelCayCanh())
-                {
-                    var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTk);
-                    if (gh != null)
-                    {
-                        var ct = db.ChiTietGioHang.FirstOrDefault(c => c.MaGioHang == gh.MaGioHang && c.MaSanPham == productId);
-                        if (ct != null)
-                        {
-                            db.ChiTietGioHang.Remove(ct);
-                            db.SaveChanges();
-                        }
-                    }
-                }
-            }
-        }
-
+        /// <summary>Xử lý nút Thêm giỏ hoặc Mua ngay trên từng thẻ sản phẩm.</summary>
         protected void rptProducts_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "AddToCart" && int.TryParse(e.CommandArgument.ToString(), out int productId))
+            if (!int.TryParse(e.CommandArgument.ToString(), out int productId)) return;
+
+            if (e.CommandName == "AddToCart")
             {
-                AddOrUpdateCartItem(productId, 1);
+                CartHelper.AddOrUpdateCartItem(productId, 1);
                 BindCart();
+                pnlError.Visible = false;
+                pnlSuccess.Visible = true;
+                lblSuccess.Text = "Đã thêm sản phẩm vào giỏ hàng!";
+            }
+            else if (e.CommandName == "BuyNow")
+            {
+                CartHelper.AddOrUpdateCartItem(productId, 1);
+                Response.Redirect("Cart.aspx");
             }
         }
 
+        /// <summary>Xử lý tăng, giảm số lượng hoặc xóa sản phẩm trong giỏ hàng nhanh.</summary>
         protected void gvCart_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (!int.TryParse(e.CommandArgument.ToString(), out int productId)) return;
 
             if (e.CommandName == "IncQty")
-                AddOrUpdateCartItem(productId, 1);
+                CartHelper.AddOrUpdateCartItem(productId, 1);
             else if (e.CommandName == "DecQty")
-                AddOrUpdateCartItem(productId, -1);
+                CartHelper.AddOrUpdateCartItem(productId, -1);
             else if (e.CommandName == "RemoveItem")
-                RemoveCartItem(productId);
+                CartHelper.RemoveCartItem(productId);
 
             BindCart();
         }
 
+        /// <summary>Tính số tiền giảm giá theo mã khuyến mãi đang áp dụng.</summary>
         private decimal CalculateDiscount(decimal subTotal)
         {
             if (!AppliedPromoId.HasValue) return 0;
@@ -437,22 +348,26 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Cập nhật bảng giỏ hàng nhanh, tiền giảm, phí ship, tổng tiền và badge số lượng.</summary>
         private void BindCart()
         {
-            var cart = GetCurrentCart();
+            var cart = CartHelper.GetCurrentCart();
             gvCart.DataSource = cart;
             gvCart.DataBind();
 
             decimal subTotal = cart.Sum(x => x.ThanhTien);
             decimal discount = CalculateDiscount(subTotal);
-            decimal total = Math.Max(0, subTotal - discount);
+            decimal shipFee = CartHelper.CalculateShippingFee(subTotal, txtReceiverAddress.Text);
+            decimal total = Math.Max(0, subTotal - discount + shipFee);
 
             lblSubTotal.Text = string.Format("{0:N0}đ", subTotal);
             lblDiscount.Text = string.Format("-{0:N0}đ", discount);
+            lblShipFee.Text = string.Format("{0:N0}đ", shipFee);
             lblCartTotal.Text = string.Format("{0:N0}đ", total);
             lblCartCountBadge.Text = cart.Sum(x => x.SoLuong).ToString();
         }
 
+        /// <summary>Tải danh sách mã khuyến mãi khả dụng để gợi ý cho khách hàng.</summary>
         private void LoadAvailablePromos()
         {
             using (var db = new ModelCayCanh())
@@ -477,6 +392,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Áp dụng nhanh mã khuyến mãi từ danh sách gợi ý.</summary>
         protected void rptAvailablePromos_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "UsePromo")
@@ -486,6 +402,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Kiểm tra tính hợp lệ và áp dụng mã khuyến mãi đã nhập.</summary>
         protected void btnApplyPromo_Click(object sender, EventArgs e)
         {
             string code = txtPromoCode.Text.Trim().ToUpper();
@@ -497,7 +414,7 @@ namespace BOTANICA_Web
                 return;
             }
 
-            var cart = GetCurrentCart();
+            var cart = CartHelper.GetCurrentCart();
             decimal subTotal = cart.Sum(x => x.ThanhTien);
 
             using (var db = new ModelCayCanh())
@@ -525,9 +442,16 @@ namespace BOTANICA_Web
             BindCart();
         }
 
+        /// <summary>Đặt hàng nhanh (yêu cầu đăng nhập), lưu đơn hàng, thanh toán và trừ tồn kho.</summary>
         protected void btnCheckout_Click(object sender, EventArgs e)
         {
-            var cart = GetCurrentCart();
+            if (Session["MaTaiKhoan"] == null)
+            {
+                Response.Redirect("Login.aspx?returnUrl=Default.aspx");
+                return;
+            }
+
+            var cart = CartHelper.GetCurrentCart();
             if (cart.Count == 0)
             {
                 pnlError.Visible = true;
@@ -544,10 +468,11 @@ namespace BOTANICA_Web
                 return;
             }
 
-            int maTaiKhoan = Session["MaTaiKhoan"] != null ? Convert.ToInt32(Session["MaTaiKhoan"]) : 2;
+            int maTaiKhoan = Convert.ToInt32(Session["MaTaiKhoan"]);
             decimal subTotal = cart.Sum(x => x.ThanhTien);
             decimal discount = CalculateDiscount(subTotal);
-            decimal total = Math.Max(0, subTotal - discount);
+            decimal shipFee = CartHelper.CalculateShippingFee(subTotal, txtReceiverAddress.Text);
+            decimal total = Math.Max(0, subTotal - discount + shipFee);
 
             using (var db = new ModelCayCanh())
             using (var tran = db.Database.BeginTransaction())
@@ -564,7 +489,7 @@ namespace BOTANICA_Web
                         GhiChu = txtOrderNote.Text.Trim(),
                         TamTinh = subTotal,
                         TienGiam = discount,
-                        PhiVanChuyen = 0,
+                        PhiVanChuyen = shipFee,
                         TongTien = total,
                         TrangThai = "Chờ xác nhận",
                         NgayDat = DateTime.Now
@@ -604,20 +529,17 @@ namespace BOTANICA_Web
                         TrangThaiThanhToan = "Chưa thanh toán"
                     });
 
-                    if (Session["MaTaiKhoan"] != null)
+                    var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTaiKhoan);
+                    if (gh != null)
                     {
-                        var gh = db.GioHang.FirstOrDefault(g => g.MaTaiKhoan == maTaiKhoan);
-                        if (gh != null)
-                        {
-                            var details = db.ChiTietGioHang.Where(c => c.MaGioHang == gh.MaGioHang).ToList();
-                            db.ChiTietGioHang.RemoveRange(details);
-                        }
+                        var details = db.ChiTietGioHang.Where(c => c.MaGioHang == gh.MaGioHang).ToList();
+                        db.ChiTietGioHang.RemoveRange(details);
                     }
 
                     db.SaveChanges();
                     tran.Commit();
 
-                    SessionCart = new List<CartItem>();
+                    CartHelper.SetSessionCart(new List<CartItem>());
                     AppliedPromoId = null;
                     txtPromoCode.Text = string.Empty;
                     txtOrderNote.Text = string.Empty;
@@ -650,6 +572,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Đăng xuất khỏi hệ thống và tải lại trang chủ.</summary>
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();

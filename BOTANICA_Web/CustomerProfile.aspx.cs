@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Web.UI.WebControls;
+using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
 
 namespace BOTANICA_Web
@@ -9,11 +10,12 @@ namespace BOTANICA_Web
     {
         private int CurrentUserId => Session["MaTaiKhoan"] != null ? Convert.ToInt32(Session["MaTaiKhoan"]) : 0;
 
+        /// <summary>Kiểm tra đăng nhập và tải hồ sơ cá nhân, sổ địa chỉ, lịch sử đơn hàng.</summary>
         protected void Page_Load(object sender, EventArgs e)
         {
             if (CurrentUserId <= 0)
             {
-                Response.Redirect("Login.aspx");
+                Response.Redirect("Login.aspx?returnUrl=CustomerProfile.aspx");
                 return;
             }
 
@@ -23,8 +25,10 @@ namespace BOTANICA_Web
                 LoadAddresses();
                 LoadMyOrders();
             }
+            lblCartCount.Text = CartHelper.GetCartCount().ToString();
         }
 
+        /// <summary>Hiển thị thông báo kết quả thao tác trên trang tài khoản.</summary>
         private void ShowMsg(string msg, bool ok)
         {
             pnlMsg.Visible = true;
@@ -32,6 +36,7 @@ namespace BOTANICA_Web
             lblMsg.Text = msg;
         }
 
+        /// <summary>Tải thông tin cá nhân của tài khoản đang đăng nhập.</summary>
         private void LoadProfile()
         {
             using (var db = new ModelCayCanh())
@@ -47,6 +52,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Lưu cập nhật họ tên, email, SĐT và địa chỉ mặc định.</summary>
         protected void btnUpdateProfile_Click(object sender, EventArgs e)
         {
             using (var db = new ModelCayCanh())
@@ -65,6 +71,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Kiểm tra mật khẩu cũ và cập nhật mật khẩu mới cho khách hàng.</summary>
         protected void btnChangePass_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtOldPass.Text) || string.IsNullOrWhiteSpace(txtNewPass.Text))
@@ -94,6 +101,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Tải danh sách địa chỉ giao hàng trong sổ địa chỉ của khách.</summary>
         private void LoadAddresses()
         {
             using (var db = new ModelCayCanh())
@@ -106,6 +114,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Thêm địa chỉ giao hàng mới hoặc lưu địa chỉ đang chỉnh sửa.</summary>
         protected void btnAddAddress_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtAddrName.Text) ||
@@ -150,6 +159,7 @@ namespace BOTANICA_Web
             LoadAddresses();
         }
 
+        /// <summary>Đưa form sổ địa chỉ về trạng thái thêm mới.</summary>
         private void ResetAddrForm()
         {
             hfAddrId.Value = string.Empty;
@@ -158,8 +168,10 @@ namespace BOTANICA_Web
             btnCancelEditAddr.Visible = false;
         }
 
+        /// <summary>Hủy chỉnh sửa địa chỉ giao hàng.</summary>
         protected void btnCancelEditAddr_Click(object sender, EventArgs e) => ResetAddrForm();
 
+        /// <summary>Xử lý Sửa, Đặt mặc định hoặc Xóa một địa chỉ giao hàng.</summary>
         protected void gvAddresses_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (!int.TryParse(e.CommandArgument.ToString(), out int addrId)) return;
@@ -194,6 +206,7 @@ namespace BOTANICA_Web
             LoadAddresses();
         }
 
+        /// <summary>Tải danh sách đơn hàng của khách hàng theo bộ lọc trạng thái.</summary>
         private void LoadMyOrders()
         {
             using (var db = new ModelCayCanh())
@@ -213,11 +226,13 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Lọc lại lịch sử đơn hàng khi thay đổi trạng thái.</summary>
         protected void ddlFilterMyOrderStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             LoadMyOrders();
         }
 
+        /// <summary>Xử lý Xem chi tiết đơn hàng, Mua lại đơn cũ hoặc Hủy đơn (kèm hoàn tồn kho).</summary>
         protected void gvMyOrders_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (!int.TryParse(e.CommandArgument.ToString(), out int orderId)) return;
@@ -255,6 +270,15 @@ namespace BOTANICA_Web
                         .ToList();
                     gvMyOrderItems.DataBind();
                 }
+                else if (e.CommandName == "ReOrder")
+                {
+                    var items = db.ChiTietDonHang.Where(ct => ct.MaDonHang == orderId).ToList();
+                    foreach (var item in items)
+                    {
+                        CartHelper.AddOrUpdateCartItem(item.MaSanPham, item.SoLuong);
+                    }
+                    Response.Redirect("Cart.aspx");
+                }
                 else if (e.CommandName == "CancelMyOrder" && dh.TrangThai == "Chờ xác nhận")
                 {
                     dh.TrangThai = "Đã hủy";
@@ -262,7 +286,11 @@ namespace BOTANICA_Web
                     foreach (var item in items)
                     {
                         var sp = db.SanPham.FirstOrDefault(p => p.MaSanPham == item.MaSanPham);
-                        if (sp != null) sp.SoLuong += item.SoLuong;
+                        if (sp != null)
+                        {
+                            sp.SoLuong += item.SoLuong;
+                            if (sp.LuotBan >= item.SoLuong) sp.LuotBan -= item.SoLuong;
+                        }
                     }
                     db.SaveChanges();
                     ShowMsg($"Đã hủy đơn hàng #{orderId}.", true);
@@ -271,6 +299,7 @@ namespace BOTANICA_Web
             }
         }
 
+        /// <summary>Đăng xuất khỏi hệ thống và quay về trang chủ.</summary>
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
