@@ -7,9 +7,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BOTANICA Admin • Quản Trị Hệ Thống</title>
-    <link href="Content/bootstrap.min.css" rel="stylesheet" />
     <link href="Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/style.css?v=4" rel="stylesheet" />
     <style>
         .admin-thumb {
             width: 48px;
@@ -49,7 +48,7 @@
 
         .chart-bar {
             width: 38px;
-            background: linear-gradient(180deg, #198754, #20c997);
+            background: linear-gradient(180deg, var(--botanica-green), var(--botanica-sage));
             border-radius: 6px 6px 0 0;
             transition: height .3s;
             min-height: 6px;
@@ -58,14 +57,14 @@
         .chart-val {
             font-size: 0.72rem;
             font-weight: 600;
-            color: #198754;
+            color: var(--botanica-green);
             margin-bottom: 4px;
             white-space: nowrap;
         }
 
         .chart-lbl {
             font-size: 0.78rem;
-            color: #495057;
+            color: var(--botanica-muted);
             margin-top: 6px;
             font-weight: 500;
         }
@@ -78,19 +77,19 @@
     </style>
 </head>
 
-<body class="bg-light">
+<body>
     <form id="form1" runat="server">
         <div class="container py-4">
             <!-- Header -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom no-print">
+            <div class="page-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 no-print">
                 <div>
-                    <h2 class="h3 fw-bold text-success mb-0">BOTANICA ADMIN &bull; QUẢN TRỊ HỆ THỐNG</h2>
-                    <small class="text-muted">Xin chào, <strong>
+                    <h2 class="h4 fw-bold text-botanica mb-0">BOTANICA Admin &bull; Quản trị hệ thống</h2>
+                    <small class="text-muted-botanica">Xin chào, <strong>
                             <asp:Label ID="lblAdminName" runat="server"></asp:Label>
                         </strong></small>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="Default.aspx" class="btn btn-outline-success btn-sm">Xem trang bán hàng</a>
+                    <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">Xem trang bán hàng</a>
                     <asp:Button ID="btnLogout" runat="server" Text="Đăng xuất" OnClick="btnLogout_Click"
                         CssClass="btn btn-danger btn-sm" CausesValidation="false" />
                 </div>
@@ -138,33 +137,33 @@
             <asp:Panel ID="pnlTabOverview" runat="server" Visible="true">
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-md-3">
-                        <div class="p-3 bg-white rounded-4 shadow-sm border-start border-4 border-success">
-                            <small class="text-muted">Doanh thu hoàn thành</small>
-                            <div class="fs-4 fw-bold text-success">
+                        <div class="admin-kpi-card">
+                            <div class="kpi-label">Doanh thu hoàn thành</div>
+                            <div class="kpi-value text-botanica">
                                 <asp:Label ID="lblRevenue" runat="server" Text="0đ"></asp:Label>
                             </div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="p-3 bg-white rounded-4 shadow-sm border-start border-4 border-primary">
-                            <small class="text-muted">Tổng đơn hàng</small>
-                            <div class="fs-4 fw-bold">
+                        <div class="admin-kpi-card">
+                            <div class="kpi-label">Tổng đơn hàng</div>
+                            <div class="kpi-value">
                                 <asp:Label ID="lblOrderCount" runat="server" Text="0"></asp:Label>
                             </div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="p-3 bg-white rounded-4 shadow-sm border-start border-4 border-warning">
-                            <small class="text-muted">Sản phẩm (Sắp hết: <asp:Label ID="lblLowStockCount" runat="server" Text="0"></asp:Label>)</small>
-                            <div class="fs-4 fw-bold">
+                        <div class="admin-kpi-card">
+                            <div class="kpi-label">Sản phẩm (Sắp hết: <asp:Label ID="lblLowStockCount" runat="server" Text="0"></asp:Label>)</div>
+                            <div class="kpi-value">
                                 <asp:Label ID="lblProductCount" runat="server" Text="0"></asp:Label>
                             </div>
                         </div>
                     </div>
                     <div class="col-6 col-md-3">
-                        <div class="p-3 bg-white rounded-4 shadow-sm border-start border-4 border-info">
-                            <small class="text-muted">Tài khoản</small>
-                            <div class="fs-4 fw-bold">
+                        <div class="admin-kpi-card">
+                            <div class="kpi-label">Tài khoản</div>
+                            <div class="kpi-value">
                                 <asp:Label ID="lblAccountCount" runat="server" Text="0"></asp:Label>
                             </div>
                         </div>
@@ -173,9 +172,9 @@
 
                 <div class="row g-4 mb-4">
                     <div class="col-lg-7">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="surface-card p-4 h-100">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                                <h5 class="fw-bold text-success mb-0">Biểu đồ doanh thu theo tháng</h5>
+                                <h5 class="fw-bold text-botanica mb-0">Biểu đồ doanh thu theo tháng</h5>
                                 <div class="d-flex flex-wrap align-items-center gap-2">
                                     <asp:DropDownList ID="ddlChartYear" runat="server"
                                         CssClass="form-select form-select-sm" AutoPostBack="true"
@@ -183,8 +182,8 @@
                                     </asp:DropDownList>
                                     <asp:TextBox ID="txtRevFrom" runat="server" TextMode="Date" CssClass="form-control form-control-sm" Width="130px" ToolTip="Từ ngày"></asp:TextBox>
                                     <asp:TextBox ID="txtRevTo" runat="server" TextMode="Date" CssClass="form-control form-control-sm" Width="130px" ToolTip="Đến ngày"></asp:TextBox>
-                                    <asp:Button ID="btnFilterRevenue" runat="server" Text="Lọc" OnClick="btnFilterRevenue_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
-                                    <asp:Button ID="btnExportRevenue" runat="server" Text="Xuất CSV" OnClick="btnExportRevenue_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                                    <asp:Button ID="btnFilterRevenue" runat="server" Text="Lọc" OnClick="btnFilterRevenue_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
+                                    <asp:Button ID="btnExportRevenue" runat="server" Text="Xuất CSV" OnClick="btnExportRevenue_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                                 </div>
                             </div>
                             <div class="chart-bar-wrap">
@@ -204,8 +203,9 @@
                         </div>
                     </div>
                     <div class="col-lg-5">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                            <h5 class="fw-bold text-success mb-3">Top 5 sản phẩm bán chạy</h5>
+                        <div class="surface-card p-4 h-100">
+                            <h5 class="fw-bold text-botanica mb-3">Top 5 sản phẩm bán chạy</h5>
+                            <div class="table-responsive">
                             <asp:GridView ID="gvTopProducts" runat="server" AutoGenerateColumns="false"
                                 CssClass="table table-sm align-middle mb-0">
                                 <Columns>
@@ -214,6 +214,7 @@
                                     <asp:BoundField DataField="SoLuong" HeaderText="Tồn" />
                                 </Columns>
                             </asp:GridView>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -221,8 +222,9 @@
                 <!-- Thống kê theo Danh mục & Phương thức thanh toán -->
                 <div class="row g-4">
                     <div class="col-lg-6">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                            <h5 class="fw-bold text-success mb-3">Doanh thu theo Danh mục</h5>
+                        <div class="surface-card p-4 h-100">
+                            <h5 class="fw-bold text-botanica mb-3">Doanh thu theo Danh mục</h5>
+                            <div class="table-responsive">
                             <asp:GridView ID="gvRevByCategory" runat="server" AutoGenerateColumns="false"
                                 CssClass="table table-sm align-middle mb-0" EmptyDataText="Chưa có dữ liệu.">
                                 <Columns>
@@ -231,11 +233,13 @@
                                     <asp:BoundField DataField="DoanhThu" HeaderText="Doanh thu" DataFormatString="{0:N0}đ" />
                                 </Columns>
                             </asp:GridView>
+                            </div>
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                            <h5 class="fw-bold text-success mb-3">Doanh thu theo Phương thức thanh toán</h5>
+                        <div class="surface-card p-4 h-100">
+                            <h5 class="fw-bold text-botanica mb-3">Doanh thu theo Phương thức thanh toán</h5>
+                            <div class="table-responsive">
                             <asp:GridView ID="gvRevByPayment" runat="server" AutoGenerateColumns="false"
                                 CssClass="table table-sm align-middle mb-0" EmptyDataText="Chưa có dữ liệu.">
                                 <Columns>
@@ -244,6 +248,7 @@
                                     <asp:BoundField DataField="DoanhThu" HeaderText="Doanh thu" DataFormatString="{0:N0}đ" />
                                 </Columns>
                             </asp:GridView>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -257,8 +262,8 @@
                     <asp:Label ID="lblStockWarningText" runat="server"></asp:Label>
                 </asp:Panel>
 
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h5 class="fw-bold text-success mb-3">
+                <div class="surface-card p-4 mb-4">
+                    <h5 class="fw-bold text-botanica mb-3">
                         <asp:Label ID="lblProductFormTitle" runat="server" Text="Thêm sản phẩm cây cảnh mới"></asp:Label>
                     </h5>
                     <asp:HiddenField ID="hfProductId" runat="server" />
@@ -313,7 +318,7 @@
                             </div>
                         </div>
                         <div class="col-md-4 d-flex align-items-end gap-2">
-                            <asp:Button ID="btnSaveProduct" runat="server" Text="Lưu sản phẩm" OnClick="btnSaveProduct_Click" CssClass="btn btn-success btn-sm px-3" />
+                            <asp:Button ID="btnSaveProduct" runat="server" Text="Lưu sản phẩm" OnClick="btnSaveProduct_Click" CssClass="btn btn-botanica btn-sm px-3" />
                             <asp:Button ID="btnResetProduct" runat="server" Text="Làm mới" OnClick="btnResetProduct_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                         </div>
                         <div class="col-12" id="previewBox" runat="server" style="display:none;">
@@ -324,8 +329,8 @@
                 </div>
 
                 <!-- Thư viện nhiều ảnh chi tiết (HinhAnh) -->
-                <asp:Panel ID="pnlProductGallery" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h6 class="fw-bold text-success mb-3">Thư viện ảnh chi tiết sản phẩm #<asp:Label ID="lblGalleryProdId" runat="server"></asp:Label></h6>
+                <asp:Panel ID="pnlProductGallery" runat="server" Visible="false" CssClass="surface-card p-4 mb-4">
+                    <h6 class="fw-bold text-botanica mb-3">Thư viện ảnh chi tiết sản phẩm #<asp:Label ID="lblGalleryProdId" runat="server"></asp:Label></h6>
                     <div class="row g-2 align-items-end mb-3">
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Chọn ảnh phụ</label>
@@ -342,9 +347,10 @@
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <asp:Button ID="btnAddGalleryImg" runat="server" Text="+ Thêm ảnh" OnClick="btnAddGalleryImg_Click" CssClass="btn btn-success btn-sm w-100" CausesValidation="false" />
+                            <asp:Button ID="btnAddGalleryImg" runat="server" Text="+ Thêm ảnh" OnClick="btnAddGalleryImg_Click" CssClass="btn btn-botanica btn-sm w-100" CausesValidation="false" />
                         </div>
                     </div>
+                    <div class="table-responsive">
                     <asp:GridView ID="gvProductGallery" runat="server" AutoGenerateColumns="false"
                         OnRowCommand="gvProductGallery_RowCommand" CssClass="table table-sm align-middle mb-0"
                         EmptyDataText="Chưa có ảnh phụ nào.">
@@ -357,33 +363,36 @@
                             <asp:BoundField DataField="MoTaAnh" HeaderText="Mô tả" />
                             <asp:TemplateField HeaderText="Vai trò">
                                 <ItemTemplate>
-                                    <span class='<%# Convert.ToBoolean(Eval("LaAnhChinh")) ? "badge bg-success" : "badge bg-light text-dark" %>'>
+                                    <span class='<%# Convert.ToBoolean(Eval("LaAnhChinh")) ? "badge-status-active" : "badge-status-muted" %>'>
                                         <%# Convert.ToBoolean(Eval("LaAnhChinh")) ? "Ảnh chính" : "Ảnh phụ" %>
                                     </span>
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="Thao tác">
                                 <ItemTemplate>
-                                    <asp:Button runat="server" Text="Đặt ảnh chính" CommandName="SetMainImg" CommandArgument='<%# Eval("MaHinhAnh") %>' CssClass="btn btn-sm btn-outline-primary me-1" CausesValidation="false" />
-                                    <asp:Button runat="server" Text="Xóa" CommandName="DeleteImg" CommandArgument='<%# Eval("MaHinhAnh") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa ảnh này?');" CausesValidation="false" />
+                                    <div class="d-flex flex-nowrap gap-1">
+                                        <asp:Button runat="server" Text="Đặt ảnh chính" CommandName="SetMainImg" CommandArgument='<%# Eval("MaHinhAnh") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                        <asp:Button runat="server" Text="Xóa" CommandName="DeleteImg" CommandArgument='<%# Eval("MaHinhAnh") %>' CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Xóa ảnh này?');" CausesValidation="false" />
+                                    </div>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
                     </asp:GridView>
+                    </div>
                 </asp:Panel>
 
-                <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="surface-card p-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <h5 class="fw-bold mb-0">Danh sách sản phẩm</h5>
                         <div class="d-flex flex-wrap gap-2">
                             <asp:TextBox ID="txtSearchSP" runat="server" CssClass="form-control form-control-sm" placeholder="Tìm tên cây..." Width="160px"></asp:TextBox>
-                            <asp:DropDownList ID="ddlFilterDM" runat="server" CssClass="form-select form-select-sm" Width="160px"></asp:DropDownList>
+                            <asp:DropDownList ID="ddlFilterDM" runat="server" CssClass="form-select form-select-sm" Width="195px"></asp:DropDownList>
                             <asp:DropDownList ID="ddlFilterStock" runat="server" CssClass="form-select form-select-sm" Width="150px">
                                 <asp:ListItem Value="">-- Tồn kho --</asp:ListItem>
                                 <asp:ListItem Value="low">Sắp hết (&le; 10)</asp:ListItem>
                                 <asp:ListItem Value="out">Hết hàng (0)</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnFilterSP" runat="server" Text="Lọc" OnClick="btnFilterSP_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnFilterSP" runat="server" Text="Lọc" OnClick="btnFilterSP_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                     <div class="table-responsive">
@@ -405,14 +414,14 @@
                                 <asp:BoundField DataField="GiaBan" HeaderText="Giá bán" DataFormatString="{0:N0}đ" />
                                 <asp:TemplateField HeaderText="Tồn kho">
                                     <ItemTemplate>
-                                        <span class='<%# Convert.ToInt32(Eval("SoLuong")) == 0 ? "badge bg-danger" : (Convert.ToInt32(Eval("SoLuong")) <= 10 ? "badge bg-warning text-dark" : "fw-semibold") %>'>
+                                        <span class='<%# Convert.ToInt32(Eval("SoLuong")) == 0 ? "badge-status-danger" : (Convert.ToInt32(Eval("SoLuong")) <= 10 ? "badge-status-warn" : "fw-semibold") %>'>
                                             <%# Eval("SoLuong") %>
                                         </span>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                                 <asp:TemplateField HeaderText="Trạng thái">
                                     <ItemTemplate>
-                                        <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge bg-success" : "badge bg-secondary" %>'>
+                                        <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge-status-active" : "badge-status-muted" %>'>
                                             <%# Convert.ToBoolean(Eval("TrangThai")) ? "Hiển thị" : "Đang ẩn" %>
                                         </span>
                                     </ItemTemplate>
@@ -420,9 +429,9 @@
                                 <asp:TemplateField HeaderText="Thao tác" HeaderStyle-CssClass="text-nowrap" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <div class="d-flex flex-nowrap gap-1">
-                                            <asp:Button runat="server" Text="Sửa" CommandName="EditSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                                            <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThai")) ? "Ẩn" : "Hiện" %>' CommandName="ToggleSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn btn-sm btn-outline-warning" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Xóa" CommandName="DeleteSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa sản phẩm này?');" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Sửa" CommandName="EditSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                            <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThai")) ? "Ẩn" : "Hiện" %>' CommandName="ToggleSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn-action btn-action-amber" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Xóa" CommandName="DeleteSP" CommandArgument='<%# Eval("MaSanPham") %>' CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Xóa sản phẩm này?');" CausesValidation="false" />
                                         </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
@@ -434,7 +443,7 @@
 
             <!-- TAB 3: QUẢN LÝ ĐƠN HÀNG -->
             <asp:Panel ID="pnlTabOrders" runat="server" Visible="false">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 no-print">
+                <div class="surface-card p-4 mb-4 no-print">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <h5 class="fw-bold mb-0">Danh sách đơn hàng</h5>
                         <div class="d-flex flex-wrap gap-2">
@@ -448,14 +457,15 @@
                                 <asp:ListItem Value="Đã hoàn thành">Đã hoàn thành</asp:ListItem>
                                 <asp:ListItem Value="Đã hủy">Đã hủy</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnFilterOrder" runat="server" Text="Lọc" OnClick="btnFilterOrder_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
-                            <asp:Button ID="btnExportOrders" runat="server" Text="Xuất CSV" OnClick="btnExportOrders_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnFilterOrder" runat="server" Text="Lọc" OnClick="btnFilterOrder_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnExportOrders" runat="server" Text="Xuất CSV" OnClick="btnExportOrders_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                     <div class="table-responsive">
                         <asp:GridView ID="gvOrders" runat="server" AutoGenerateColumns="false" AllowPaging="true"
                             PageSize="6" OnPageIndexChanging="gvOrders_PageIndexChanging"
                             OnRowCommand="gvOrders_RowCommand" CssClass="table table-hover align-middle">
+                            <PagerStyle CssClass="pagination-ys" HorizontalAlign="Center" />
                             <Columns>
                                 <asp:BoundField DataField="MaDonHang" HeaderText="Mã ĐH" />
                                 <asp:BoundField DataField="TenNguoiNhan" HeaderText="Khách hàng" />
@@ -466,12 +476,12 @@
                                 <asp:TemplateField HeaderText="Thao tác" HeaderStyle-CssClass="text-nowrap" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <div class="d-flex flex-nowrap gap-1">
-                                            <asp:Button runat="server" Text="Chi tiết" CommandName="ViewOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-info" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Xác nhận" CommandName="ConfirmOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Chuẩn bị" CommandName="PrepareOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-secondary" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Đang giao" CommandName="ShipOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-warning" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Hoàn thành" CommandName="CompleteOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-success" CausesValidation="false" />
-                                            <asp:Button runat="server" Text="Hủy" CommandName="CancelOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Hủy đơn hàng và hoàn tồn kho?');" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Chi tiết" CommandName="ViewOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-neutral" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Xác nhận" CommandName="ConfirmOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Chuẩn bị" CommandName="PrepareOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-neutral" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Đang giao" CommandName="ShipOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-amber" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Hoàn thành" CommandName="CompleteOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Hủy" CommandName="CancelOrder" CommandArgument='<%# Eval("MaDonHang") %>' CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Hủy đơn hàng và hoàn tồn kho?');" CausesValidation="false" />
                                         </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
@@ -481,16 +491,17 @@
                 </div>
 
                 <!-- Chi tiết đơn hàng -->
-                <asp:Panel ID="pnlOrderDetail" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4">
+                <asp:Panel ID="pnlOrderDetail" runat="server" Visible="false" CssClass="surface-card p-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
                         <div>
-                            <h6 class="fw-bold text-success mb-0">Chi tiết đơn hàng #<asp:Label ID="lblDetailOrderId" runat="server"></asp:Label></h6>
+                            <h6 class="fw-bold text-botanica mb-0">Chi tiết đơn hàng #<asp:Label ID="lblDetailOrderId" runat="server"></asp:Label></h6>
                             <small class="text-muted">Người nhận: <strong><asp:Label ID="lblDetailReceiver" runat="server"></asp:Label></strong> &bull; Địa chỉ: <asp:Label ID="lblDetailAddress" runat="server"></asp:Label></small>
                             <div class="small text-muted">Ghi chú: <asp:Label ID="lblDetailNote" runat="server"></asp:Label></div>
                         </div>
                         <button type="button" onclick="window.print();" class="btn btn-outline-secondary btn-sm no-print">In hóa đơn</button>
                     </div>
-                    <asp:GridView ID="gvOrderDetails" runat="server" AutoGenerateColumns="false" CssClass="table table-sm align-middle mb-3">
+                    <div class="table-responsive mb-3">
+                    <asp:GridView ID="gvOrderDetails" runat="server" AutoGenerateColumns="false" CssClass="table table-sm align-middle mb-0">
                         <Columns>
                             <asp:BoundField DataField="TenSanPham" HeaderText="Sản phẩm" />
                             <asp:BoundField DataField="SoLuong" HeaderText="Số lượng" />
@@ -498,17 +509,18 @@
                             <asp:BoundField DataField="ThanhTien" HeaderText="Thành tiền" DataFormatString="{0:N0}đ" />
                         </Columns>
                     </asp:GridView>
+                    </div>
 
                     <div class="row g-3 border-top pt-3">
                         <div class="col-md-6">
                             <div class="small">Tạm tính: <strong><asp:Label ID="lblDetailSubTotal" runat="server"></asp:Label></strong></div>
                             <div class="small text-danger">Giảm giá (<asp:Label ID="lblDetailPromoCode" runat="server" Text="Không"></asp:Label>): <strong><asp:Label ID="lblDetailDiscount" runat="server"></asp:Label></strong></div>
                             <div class="small">Phí vận chuyển: <strong><asp:Label ID="lblDetailShipFee" runat="server"></asp:Label></strong></div>
-                            <div class="fs-6 fw-bold text-success mt-1">Tổng cộng: <asp:Label ID="lblDetailTotal" runat="server"></asp:Label></div>
+                            <div class="fs-6 fw-bold text-botanica mt-1">Tổng cộng: <asp:Label ID="lblDetailTotal" runat="server"></asp:Label></div>
 
                             <!-- Chỉnh sửa phí ship & thông tin nhận hàng -->
                             <div class="mt-3 p-3 bg-light rounded-3 no-print">
-                                <div class="small fw-bold text-success mb-2">Chỉnh sửa giao nhận &amp; Phí vận chuyển</div>
+                                <div class="small fw-bold text-botanica mb-2">Chỉnh sửa giao nhận &amp; Phí vận chuyển</div>
                                 <div class="row g-2">
                                     <div class="col-md-6">
                                         <label class="form-label small mb-0">Người nhận</label>
@@ -537,7 +549,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="p-3 bg-light rounded-3">
-                                <div class="small fw-bold text-success mb-1">Thông tin Thanh toán</div>
+                                <div class="small fw-bold text-botanica mb-1">Thông tin Thanh toán</div>
                                 <div class="small mb-1">Phương thức: <strong><asp:Label ID="lblDetailPayMethod" runat="server"></asp:Label></strong></div>
                                 <div class="small mb-2">Trạng thái: <strong><asp:Label ID="lblDetailPayStatus" runat="server"></asp:Label></strong> &bull; Ngày TT: <asp:Label ID="lblDetailPayDate" runat="server"></asp:Label></div>
                                 <div class="row g-2 align-items-center no-print">
@@ -552,7 +564,7 @@
                                         <asp:TextBox ID="txtPayTransCode" runat="server" CssClass="form-control form-control-sm" placeholder="Mã giao dịch"></asp:TextBox>
                                     </div>
                                     <div class="col-3">
-                                        <asp:Button ID="btnUpdatePayment" runat="server" Text="Cập nhật" OnClick="btnUpdatePayment_Click" CssClass="btn btn-success btn-sm w-100" CausesValidation="false" />
+                                        <asp:Button ID="btnUpdatePayment" runat="server" Text="Cập nhật" OnClick="btnUpdatePayment_Click" CssClass="btn btn-botanica btn-sm w-100" CausesValidation="false" />
                                     </div>
                                 </div>
                             </div>
@@ -563,8 +575,8 @@
 
             <!-- TAB 5: QUẢN LÝ KHUYẾN MÃI -->
             <asp:Panel ID="pnlTabPromos" runat="server" Visible="false">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h5 class="fw-bold text-success mb-3">Thêm / Sửa mã khuyến mãi</h5>
+                <div class="surface-card p-4 mb-4">
+                    <h5 class="fw-bold text-botanica mb-3">Thêm / Sửa mã khuyến mãi</h5>
                     <asp:HiddenField ID="hfPromoId" runat="server" />
                     <div class="row g-2 align-items-end">
                         <div class="col-md-2">
@@ -609,12 +621,12 @@
                             </div>
                         </div>
                         <div class="col-md-3 d-flex gap-2">
-                            <asp:Button ID="btnSavePromo" runat="server" Text="Lưu mã KM" OnClick="btnSavePromo_Click" CssClass="btn btn-success btn-sm" />
+                            <asp:Button ID="btnSavePromo" runat="server" Text="Lưu mã KM" OnClick="btnSavePromo_Click" CssClass="btn btn-botanica btn-sm" />
                             <asp:Button ID="btnResetPromo" runat="server" Text="Làm mới" OnClick="btnResetPromo_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                 </div>
-                <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="surface-card p-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <h5 class="fw-bold mb-0">Danh sách mã khuyến mãi</h5>
                         <div class="d-flex gap-2">
@@ -624,12 +636,14 @@
                                 <asp:ListItem Value="active">Đang hoạt động &amp; còn hạn</asp:ListItem>
                                 <asp:ListItem Value="inactive">Đã tắt hoặc hết hạn</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnFilterPromo" runat="server" Text="Lọc" OnClick="btnFilterPromo_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnFilterPromo" runat="server" Text="Lọc" OnClick="btnFilterPromo_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
+                    <div class="table-responsive">
                     <asp:GridView ID="gvPromos" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="6"
                         OnPageIndexChanging="gvPromos_PageIndexChanging"
                         OnRowCommand="gvPromos_RowCommand" CssClass="table table-hover align-middle">
+                        <PagerStyle CssClass="pagination-ys" HorizontalAlign="Center" />
                         <Columns>
                             <asp:BoundField DataField="MaCode" HeaderText="Code" />
                             <asp:BoundField DataField="TenChuongTrinh" HeaderText="Chương trình" />
@@ -640,7 +654,7 @@
                             <asp:BoundField DataField="SoLuongMa" HeaderText="Tổng mã" />
                             <asp:TemplateField HeaderText="Trạng thái">
                                 <ItemTemplate>
-                                    <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge bg-success" : "badge bg-secondary" %>'>
+                                    <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge-status-active" : "badge-status-muted" %>'>
                                         <%# Convert.ToBoolean(Eval("TrangThai")) ? "Hoạt động" : "Tắt" %>
                                     </span>
                                 </ItemTemplate>
@@ -648,22 +662,23 @@
                             <asp:TemplateField HeaderText="Thao tác" HeaderStyle-CssClass="text-nowrap" ItemStyle-CssClass="text-nowrap">
                                 <ItemTemplate>
                                     <div class="d-flex flex-nowrap gap-1">
-                                        <asp:Button runat="server" Text="Sửa" CommandName="EditKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                                        <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThai")) ? "Tắt" : "Bật" %>' CommandName="ToggleKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn btn-sm btn-outline-warning" CausesValidation="false" />
-                                        <asp:Button runat="server" Text="Xóa" CommandName="DeleteKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa mã khuyến mãi này?');" CausesValidation="false" />
+                                        <asp:Button runat="server" Text="Sửa" CommandName="EditKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                        <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThai")) ? "Tắt" : "Bật" %>' CommandName="ToggleKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn-action btn-action-amber" CausesValidation="false" />
+                                        <asp:Button runat="server" Text="Xóa" CommandName="DeleteKM" CommandArgument='<%# Eval("MaKhuyenMai") %>' CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Xóa mã khuyến mãi này?');" CausesValidation="false" />
                                     </div>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
                     </asp:GridView>
+                    </div>
                 </div>
             </asp:Panel>
 
             <!-- TAB 6: QUẢN LÝ ĐÁNH GIÁ -->
             <asp:Panel ID="pnlTabReviews" runat="server" Visible="false">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <div class="surface-card p-4 mb-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                        <h5 class="fw-bold text-success mb-0">Quản lý đánh giá sản phẩm</h5>
+                        <h5 class="fw-bold text-botanica mb-0">Quản lý đánh giá sản phẩm</h5>
                         <div class="d-flex flex-wrap gap-2">
                             <asp:TextBox ID="txtSearchReview" runat="server" CssClass="form-control form-control-sm" placeholder="Tìm tên SP / nhận xét..." Width="180px"></asp:TextBox>
                             <asp:DropDownList ID="ddlFilterStars" runat="server" CssClass="form-select form-select-sm" Width="130px">
@@ -679,12 +694,14 @@
                                 <asp:ListItem Value="1">Đang hiển thị</asp:ListItem>
                                 <asp:ListItem Value="0">Đang ẩn</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnFilterReview" runat="server" Text="Lọc" OnClick="btnFilterReview_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnFilterReview" runat="server" Text="Lọc" OnClick="btnFilterReview_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
+                    <div class="table-responsive">
                     <asp:GridView ID="gvReviews" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="8"
                         OnPageIndexChanging="gvReviews_PageIndexChanging"
                         OnRowCommand="gvReviews_RowCommand" CssClass="table table-hover align-middle">
+                        <PagerStyle CssClass="pagination-ys" HorizontalAlign="Center" />
                         <Columns>
                             <asp:BoundField DataField="MaDanhGia" HeaderText="Mã" />
                             <asp:BoundField DataField="TenSanPham" HeaderText="Sản phẩm" />
@@ -693,7 +710,7 @@
                             <asp:TemplateField HeaderText="Nhận xét &amp; Phản hồi">
                                 <ItemTemplate>
                                     <div><%# Eval("NhanXet") %></div>
-                                    <div class="small text-success mt-1" runat="server" visible='<%# !string.IsNullOrEmpty(Eval("AdminReply") as string) %>'>
+                                    <div class="small text-botanica mt-1" runat="server" visible='<%# !string.IsNullOrEmpty(Eval("AdminReply") as string) %>'>
                                         <strong>Admin phản hồi:</strong> <%# Eval("AdminReply") %>
                                     </div>
                                 </ItemTemplate>
@@ -701,7 +718,7 @@
                             <asp:BoundField DataField="NgayDanhGia" HeaderText="Ngày" DataFormatString="{0:dd/MM/yyyy}" />
                             <asp:TemplateField HeaderText="Hiển thị">
                                 <ItemTemplate>
-                                    <span class='<%# Convert.ToBoolean(Eval("TrangThaiHienThi")) ? "badge bg-success" : "badge bg-secondary" %>'>
+                                    <span class='<%# Convert.ToBoolean(Eval("TrangThaiHienThi")) ? "badge-status-active" : "badge-status-muted" %>'>
                                         <%# Convert.ToBoolean(Eval("TrangThaiHienThi")) ? "Hiển thị" : "Đang ẩn" %>
                                     </span>
                                 </ItemTemplate>
@@ -709,25 +726,26 @@
                             <asp:TemplateField HeaderText="Thao tác" HeaderStyle-CssClass="text-nowrap" ItemStyle-CssClass="text-nowrap">
                                 <ItemTemplate>
                                     <div class="d-flex flex-nowrap gap-1">
-                                        <asp:Button runat="server" Text="Trả lời" CommandName="ReplyReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                                        <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThaiHienThi")) ? "Ẩn" : "Hiện" %>' CommandName="ToggleReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn btn-sm btn-outline-warning" CausesValidation="false" />
-                                        <asp:Button runat="server" Text="Xóa" CommandName="DeleteReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa vĩnh viễn đánh giá này?');" CausesValidation="false" />
+                                        <asp:Button runat="server" Text="Trả lời" CommandName="ReplyReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
+                                        <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThaiHienThi")) ? "Ẩn" : "Hiện" %>' CommandName="ToggleReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn-action btn-action-amber" CausesValidation="false" />
+                                        <asp:Button runat="server" Text="Xóa" CommandName="DeleteReview" CommandArgument='<%# Eval("MaDanhGia") %>' CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Xóa vĩnh viễn đánh giá này?');" CausesValidation="false" />
                                     </div>
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
                     </asp:GridView>
+                    </div>
 
                     <!-- Form phản hồi đánh giá -->
                     <asp:Panel ID="pnlReplyReview" runat="server" Visible="false" CssClass="mt-3 p-3 bg-light rounded-3 border">
                         <asp:HiddenField ID="hfReplyReviewId" runat="server" />
-                        <div class="small fw-bold text-success mb-2">Phản hồi đánh giá #<asp:Label ID="lblReplyReviewId" runat="server"></asp:Label></div>
+                        <div class="small fw-bold text-botanica mb-2">Phản hồi đánh giá #<asp:Label ID="lblReplyReviewId" runat="server"></asp:Label></div>
                         <div class="row g-2">
                             <div class="col-md-9">
                                 <asp:TextBox ID="txtReplyReviewContent" runat="server" CssClass="form-control form-control-sm" placeholder="Nhập nội dung phản hồi của cửa hàng..."></asp:TextBox>
                             </div>
                             <div class="col-md-3 d-flex gap-2">
-                                <asp:Button ID="btnSaveReviewReply" runat="server" Text="Lưu phản hồi" OnClick="btnSaveReviewReply_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                                <asp:Button ID="btnSaveReviewReply" runat="server" Text="Lưu phản hồi" OnClick="btnSaveReviewReply_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                                 <asp:Button ID="btnCancelReviewReply" runat="server" Text="Hủy" OnClick="btnCancelReviewReply_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                             </div>
                         </div>
@@ -737,8 +755,8 @@
 
             <!-- TAB 7: QUẢN LÝ TÀI KHOẢN -->
             <asp:Panel ID="pnlTabAccounts" runat="server" Visible="false">
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h5 class="fw-bold text-success mb-3">
+                <div class="surface-card p-4 mb-4">
+                    <h5 class="fw-bold text-botanica mb-3">
                         <asp:Label ID="lblAccFormTitle" runat="server" Text="Tạo tài khoản mới"></asp:Label>
                     </h5>
                     <asp:HiddenField ID="hfEditAccId" runat="server" />
@@ -775,13 +793,13 @@
                             <asp:TextBox ID="txtNewAccPass" runat="server" TextMode="Password" CssClass="form-control form-control-sm"></asp:TextBox>
                         </div>
                         <div class="col-md-4 d-flex gap-2">
-                            <asp:Button ID="btnCreateAccount" runat="server" Text="+ Lưu tài khoản" OnClick="btnCreateAccount_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnCreateAccount" runat="server" Text="+ Lưu tài khoản" OnClick="btnCreateAccount_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                             <asp:Button ID="btnResetAccForm" runat="server" Text="Làm mới" OnClick="btnResetAccForm_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                 </div>
 
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <div class="surface-card p-4 mb-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <h5 class="fw-bold mb-0">Danh sách tài khoản</h5>
                         <div class="d-flex flex-wrap gap-2">
@@ -796,13 +814,14 @@
                                 <asp:ListItem Value="1">Hoạt động</asp:ListItem>
                                 <asp:ListItem Value="0">Đã khóa</asp:ListItem>
                             </asp:DropDownList>
-                            <asp:Button ID="btnFilterAcc" runat="server" Text="Lọc" OnClick="btnFilterAcc_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnFilterAcc" runat="server" Text="Lọc" OnClick="btnFilterAcc_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                     <div class="table-responsive">
                         <asp:GridView ID="gvAccounts" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="8"
                             OnPageIndexChanging="gvAccounts_PageIndexChanging"
                             OnRowCommand="gvAccounts_RowCommand" CssClass="table table-hover align-middle">
+                            <PagerStyle CssClass="pagination-ys" HorizontalAlign="Center" />
                             <Columns>
                                 <asp:BoundField DataField="MaTaiKhoan" HeaderText="Mã" />
                                 <asp:BoundField DataField="HoTen" HeaderText="Họ tên" />
@@ -812,7 +831,7 @@
                                 <asp:BoundField DataField="VaiTro" HeaderText="Vai trò" />
                                 <asp:TemplateField HeaderText="Trạng thái">
                                     <ItemTemplate>
-                                        <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge bg-success" : "badge bg-danger" %>'>
+                                        <span class='<%# Convert.ToBoolean(Eval("TrangThai")) ? "badge-status-active" : "badge-status-danger" %>'>
                                             <%# Convert.ToBoolean(Eval("TrangThai")) ? "Hoạt động" : "Đã khóa" %>
                                         </span>
                                     </ItemTemplate>
@@ -820,19 +839,19 @@
                                 <asp:TemplateField HeaderText="Thao tác" HeaderStyle-CssClass="text-nowrap" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <div class="d-flex flex-nowrap gap-1 align-items-center">
-                                            <asp:Button runat="server" Text="Chi tiết" CommandName="ViewAccDetail" CommandArgument='<%# Eval("MaTaiKhoan") %>' CssClass="btn btn-sm btn-outline-info" CausesValidation="false" />
+                                            <asp:Button runat="server" Text="Chi tiết" CommandName="ViewAccDetail" CommandArgument='<%# Eval("MaTaiKhoan") %>' CssClass="btn-action btn-action-neutral" CausesValidation="false" />
                                             <asp:Button runat="server" Text="Sửa" CommandName="EditAcc" CommandArgument='<%# Eval("MaTaiKhoan") %>'
                                                 Visible='<%# !string.Equals(Eval("TenDangNhap").ToString(), "admin", StringComparison.OrdinalIgnoreCase) %>'
-                                                CssClass="btn btn-sm btn-outline-secondary" CausesValidation="false" />
+                                                CssClass="btn-action btn-action-primary" CausesValidation="false" />
                                             <asp:Button runat="server" Text="Đổi quyền" CommandName="ToggleRole" CommandArgument='<%# Eval("MaTaiKhoan") %>'
                                                 Visible='<%# !string.Equals(Eval("TenDangNhap").ToString(), "admin", StringComparison.OrdinalIgnoreCase) %>'
-                                                CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
+                                                CssClass="btn-action btn-action-neutral" CausesValidation="false" />
                                             <asp:Button runat="server" Text='<%# Convert.ToBoolean(Eval("TrangThai")) ? "Khóa" : "Mở khóa" %>' CommandName="ToggleLock" CommandArgument='<%# Eval("MaTaiKhoan") %>'
                                                 Visible='<%# !string.Equals(Eval("TenDangNhap").ToString(), "admin", StringComparison.OrdinalIgnoreCase) %>'
-                                                CssClass='<%# Convert.ToBoolean(Eval("TrangThai")) ? "btn btn-sm btn-outline-warning" : "btn btn-sm btn-outline-success" %>' CausesValidation="false" />
+                                                CssClass='<%# Convert.ToBoolean(Eval("TrangThai")) ? "btn-action btn-action-amber" : "btn-action btn-action-primary" %>' CausesValidation="false" />
                                             <asp:Button runat="server" Text="Xóa" CommandName="DeleteAcc" CommandArgument='<%# Eval("MaTaiKhoan") %>'
                                                 Visible='<%# !string.Equals(Eval("TenDangNhap").ToString(), "admin", StringComparison.OrdinalIgnoreCase) %>'
-                                                CssClass="btn btn-sm btn-outline-danger" OnClientClick="return confirm('Xóa tài khoản này?');" CausesValidation="false" />
+                                                CssClass="btn-action btn-action-danger" OnClientClick="return confirm('Xóa tài khoản này?');" CausesValidation="false" />
                                         </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
@@ -842,11 +861,12 @@
                 </div>
 
                 <!-- Chi tiết Sổ địa chỉ & Lịch sử đơn hàng của khách hàng -->
-                <asp:Panel ID="pnlAccountDetail" runat="server" Visible="false" CssClass="card border-0 shadow-sm rounded-4 p-4">
-                    <h6 class="fw-bold text-success mb-3">Hồ sơ khách hàng: <asp:Label ID="lblAccDetailName" runat="server"></asp:Label></h6>
+                <asp:Panel ID="pnlAccountDetail" runat="server" Visible="false" CssClass="surface-card p-4">
+                    <h6 class="fw-bold text-botanica mb-3">Hồ sơ khách hàng: <asp:Label ID="lblAccDetailName" runat="server"></asp:Label></h6>
                     <div class="row g-4">
                         <div class="col-md-5">
                             <div class="small fw-bold mb-2">Sổ địa chỉ giao hàng</div>
+                            <div class="table-responsive">
                             <asp:GridView ID="gvAccAddresses" runat="server" AutoGenerateColumns="false" CssClass="table table-sm align-middle" EmptyDataText="Chưa có địa chỉ.">
                                 <Columns>
                                     <asp:BoundField DataField="TenNguoiNhan" HeaderText="Người nhận" />
@@ -854,9 +874,11 @@
                                     <asp:BoundField DataField="DiaChiChiTiet" HeaderText="Địa chỉ" />
                                 </Columns>
                             </asp:GridView>
+                            </div>
                         </div>
                         <div class="col-md-7">
                             <div class="small fw-bold mb-2">Lịch sử đơn hàng</div>
+                            <div class="table-responsive">
                             <asp:GridView ID="gvAccOrders" runat="server" AutoGenerateColumns="false" CssClass="table table-sm align-middle" EmptyDataText="Chưa có đơn hàng.">
                                 <Columns>
                                     <asp:BoundField DataField="MaDonHang" HeaderText="Mã ĐH" />
@@ -865,6 +887,7 @@
                                     <asp:BoundField DataField="TrangThai" HeaderText="Trạng thái" />
                                 </Columns>
                             </asp:GridView>
+                            </div>
                         </div>
                     </div>
                 </asp:Panel>
@@ -874,8 +897,8 @@
             <asp:Panel ID="pnlTabSystem" runat="server" Visible="false">
                 <div class="row g-4 mb-4">
                     <div class="col-lg-6">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                            <h5 class="fw-bold text-success mb-3">Hồ sơ Admin</h5>
+                        <div class="surface-card p-4 h-100">
+                            <h5 class="fw-bold text-botanica mb-3">Hồ sơ Admin</h5>
                             <div class="mb-2">
                                 <label class="form-label small fw-semibold">Họ tên</label>
                                 <asp:TextBox ID="txtAdminHoTen" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
@@ -892,12 +915,12 @@
                                 <label class="form-label small fw-semibold">Địa chỉ</label>
                                 <asp:TextBox ID="txtAdminAddress" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                             </div>
-                            <asp:Button ID="btnSaveAdminProfile" runat="server" Text="Cập nhật hồ sơ" OnClick="btnSaveAdminProfile_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnSaveAdminProfile" runat="server" Text="Cập nhật hồ sơ" OnClick="btnSaveAdminProfile_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
-                            <h5 class="fw-bold text-success mb-3">Đổi mật khẩu Admin</h5>
+                        <div class="surface-card p-4 h-100">
+                            <h5 class="fw-bold text-botanica mb-3">Đổi mật khẩu Admin</h5>
                             <div class="mb-2">
                                 <label class="form-label small fw-semibold">Mật khẩu hiện tại</label>
                                 <asp:TextBox ID="txtAdminOldPass" runat="server" TextMode="Password" CssClass="form-control form-control-sm"></asp:TextBox>
@@ -910,14 +933,15 @@
                                 <label class="form-label small fw-semibold">Xác nhận mật khẩu mới</label>
                                 <asp:TextBox ID="txtAdminConfirmPass" runat="server" TextMode="Password" CssClass="form-control form-control-sm"></asp:TextBox>
                             </div>
-                            <asp:Button ID="btnChangeAdminPass" runat="server" Text="Đổi mật khẩu" OnClick="btnChangeAdminPass_Click" CssClass="btn btn-outline-success btn-sm" CausesValidation="false" />
+                            <asp:Button ID="btnChangeAdminPass" runat="server" Text="Đổi mật khẩu" OnClick="btnChangeAdminPass_Click" CssClass="btn btn-outline-botanica btn-sm" CausesValidation="false" />
                         </div>
                     </div>
                 </div>
 
                 <!-- Tin nhắn Liên hệ & Tư vấn từ khách hàng -->
-                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-                    <h5 class="fw-bold text-success mb-3">Hộp thư Liên hệ &amp; Câu hỏi tư vấn</h5>
+                <div class="surface-card p-4 mb-4">
+                    <h5 class="fw-bold text-botanica mb-3">Hộp thư Liên hệ &amp; Câu hỏi tư vấn</h5>
+                    <div class="table-responsive">
                     <asp:GridView ID="gvContacts" runat="server" AutoGenerateColumns="false" OnRowCommand="gvContacts_RowCommand" CssClass="table table-sm align-middle" EmptyDataText="Chưa có tin nhắn liên hệ nào.">
                         <Columns>
                             <asp:BoundField DataField="NgayGui" HeaderText="Ngày gửi" DataFormatString="{0:dd/MM/yyyy HH:mm}" />
@@ -928,21 +952,22 @@
                             <asp:BoundField DataField="PhanHoiAdmin" HeaderText="Phản hồi" />
                             <asp:TemplateField HeaderText="Thao tác">
                                 <ItemTemplate>
-                                    <asp:Button runat="server" Text="Trả lời" CommandName="ReplyContact" CommandArgument='<%# Eval("Id") %>' CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
+                                    <asp:Button runat="server" Text="Trả lời" CommandName="ReplyContact" CommandArgument='<%# Eval("Id") %>' CssClass="btn-action btn-action-primary" CausesValidation="false" />
                                 </ItemTemplate>
                             </asp:TemplateField>
                         </Columns>
                     </asp:GridView>
+                    </div>
 
                     <asp:Panel ID="pnlReplyContact" runat="server" Visible="false" CssClass="mt-3 p-3 bg-light rounded-3 border">
                         <asp:HiddenField ID="hfContactId" runat="server" />
-                        <div class="small fw-bold text-success mb-2">Trả lời liên hệ #<asp:Label ID="lblContactReplyId" runat="server"></asp:Label></div>
+                        <div class="small fw-bold text-botanica mb-2">Trả lời liên hệ #<asp:Label ID="lblContactReplyId" runat="server"></asp:Label></div>
                         <div class="row g-2">
                             <div class="col-md-9">
                                 <asp:TextBox ID="txtContactReplyText" runat="server" CssClass="form-control form-control-sm" placeholder="Nhập nội dung trả lời khách hàng..."></asp:TextBox>
                             </div>
                             <div class="col-md-3 d-flex gap-2">
-                                <asp:Button ID="btnSaveContactReply" runat="server" Text="Gửi trả lời" OnClick="btnSaveContactReply_Click" CssClass="btn btn-success btn-sm" CausesValidation="false" />
+                                <asp:Button ID="btnSaveContactReply" runat="server" Text="Gửi trả lời" OnClick="btnSaveContactReply_Click" CssClass="btn btn-botanica btn-sm" CausesValidation="false" />
                                 <asp:Button ID="btnCancelContactReply" runat="server" Text="Hủy" OnClick="btnCancelContactReply_Click" CssClass="btn btn-outline-secondary btn-sm" CausesValidation="false" />
                             </div>
                         </div>
@@ -950,11 +975,13 @@
                 </div>
 
                 <!-- Nhật ký hoạt động (Audit Log) -->
-                <div class="card border-0 shadow-sm rounded-4 p-4">
-                    <h5 class="fw-bold text-success mb-3">Nhật ký hoạt động hệ thống (Audit Log)</h5>
+                <div class="surface-card p-4">
+                    <h5 class="fw-bold text-botanica mb-3">Nhật ký hoạt động hệ thống (Audit Log)</h5>
+                    <div class="table-responsive">
                     <asp:GridView ID="gvAuditLogs" runat="server" AutoGenerateColumns="false" AllowPaging="true" PageSize="10"
                         OnPageIndexChanging="gvAuditLogs_PageIndexChanging"
                         CssClass="table table-sm align-middle mb-0" EmptyDataText="Chưa có nhật ký nào.">
+                        <PagerStyle CssClass="pagination-ys" HorizontalAlign="Center" />
                         <Columns>
                             <asp:BoundField DataField="Time" HeaderText="Thời gian" DataFormatString="{0:dd/MM/yyyy HH:mm:ss}" />
                             <asp:BoundField DataField="AdminUser" HeaderText="Quản trị viên" />
@@ -963,6 +990,7 @@
                             <asp:BoundField DataField="Detail" HeaderText="Chi tiết" />
                         </Columns>
                     </asp:GridView>
+                    </div>
                 </div>
             </asp:Panel>
         </div>

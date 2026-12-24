@@ -8,20 +8,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BOTANICA • Cửa Hàng Cây Cảnh Online</title>
     <link href="Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css?v=3" rel="stylesheet" />
+    <link href="css/style.css?v=4" rel="stylesheet" />
 </head>
 
 <body>
     <form id="form1" runat="server">
         <!-- Top Bar -->
-        <div class="top-bar py-1">
-            <div class="container d-flex flex-wrap justify-content-between align-items-center">
-                <div class="d-flex align-items-center gap-3">
-                    <span>&#127807; BOTANICA</span>
-                    <a href="Blog.aspx" class="text-white text-decoration-none small">Cẩm nang &amp; Liên hệ</a>
-                    <a href="Cart.aspx" class="text-white text-decoration-none small">Giỏ hàng &amp; Thanh toán</a>
+        <div class="top-bar py-2">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="d-inline-flex align-items-center gap-1 fw-semibold">
+                        <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        </svg>
+                        BOTANICA Garden
+                    </span>
+                    <a href="Blog.aspx" class="top-link">Cẩm nang &amp; Liên hệ</a>
+                    <a href="Cart.aspx" class="top-link">Giỏ hàng &amp; Thanh toán</a>
                 </div>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
                     <asp:Label ID="lblUser" runat="server" CssClass="small"></asp:Label>
                     <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="CustomerProfile.aspx" Visible="false"
                         CssClass="btn btn-sm btn-outline-light py-0 px-2">Tài khoản &amp; Đơn hàng</asp:HyperLink>
@@ -36,68 +42,53 @@
         </div>
 
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-botanica sticky-top shadow-sm">
-            <div class="container flex-wrap gap-2">
+        <nav class="navbar navbar-expand-lg navbar-botanica sticky-top">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <a class="brand-logo" href="Default.aspx">
-                    <div class="brand-circle">&#127793;</div>
+                    <div class="brand-circle" aria-hidden="true">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 20h10" />
+                            <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+                            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+                        </svg>
+                    </div>
                     <div>
                         <div class="brand-name">botanica</div>
                         <div class="brand-slogan">enhance your space with plants</div>
                     </div>
                 </a>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
-                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control form-control-sm"
-                        placeholder="Tìm tên cây cảnh..." Width="150px"></asp:TextBox>
-                    <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-select form-select-sm"
-                        AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" Width="145px"></asp:DropDownList>
-                    <asp:TextBox ID="txtMinPrice" runat="server" CssClass="form-control form-control-sm"
-                        placeholder="Giá từ" Width="80px"></asp:TextBox>
-                    <asp:TextBox ID="txtMaxPrice" runat="server" CssClass="form-control form-control-sm"
-                        placeholder="Đến" Width="80px"></asp:TextBox>
-                    <asp:DropDownList ID="ddlMinStars" runat="server" CssClass="form-select form-select-sm"
-                        AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" Width="115px">
-                        <asp:ListItem Value="0">Mọi đánh giá</asp:ListItem>
-                        <asp:ListItem Value="4">Từ 4 sao</asp:ListItem>
-                        <asp:ListItem Value="3">Từ 3 sao</asp:ListItem>
-                    </asp:DropDownList>
-                    <asp:DropDownList ID="ddlSort" runat="server" CssClass="form-select form-select-sm"
-                        AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" Width="130px">
-                        <asp:ListItem Value="popular">Bán chạy nhất</asp:ListItem>
-                        <asp:ListItem Value="newest">Mới nhất</asp:ListItem>
-                        <asp:ListItem Value="price_asc">Giá tăng dần</asp:ListItem>
-                        <asp:ListItem Value="price_desc">Giá giảm dần</asp:ListItem>
-                    </asp:DropDownList>
-                    <div class="form-check form-check-inline mb-0 small">
-                        <asp:CheckBox ID="chkNewOnly" runat="server" AutoPostBack="true" OnCheckedChanged="FilterChanged" CssClass="form-check-input" />
-                        <label class="form-check-label">Mới</label>
-                    </div>
-                    <div class="form-check form-check-inline mb-0 small">
-                        <asp:CheckBox ID="chkDiscountOnly" runat="server" AutoPostBack="true" OnCheckedChanged="FilterChanged" CssClass="form-check-input" />
-                        <label class="form-check-label">Giảm giá</label>
-                    </div>
-                    <asp:Button ID="btnSearch" runat="server" Text="Lọc" OnClick="btnSearch_Click"
-                        CssClass="btn btn-botanica btn-sm" />
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a href="#products" class="text-decoration-none fw-semibold small text-botanica d-none d-md-inline">Sản phẩm</a>
+                    <a href="Blog.aspx" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Cẩm nang</a>
+                    <a href="Blog.aspx#contact" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Liên hệ</a>
+                    <asp:LinkButton ID="btnToggleCart" runat="server" OnClick="btnToggleCart_Click"
+                        CssClass="btn btn-cream btn-sm d-inline-flex align-items-center gap-2 px-3 py-2" CausesValidation="false">
+                        <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                            <path d="M3 6h18" />
+                            <path d="M16 10a4 4 0 0 1-8 0" />
+                        </svg>
+                        <span>Giỏ nhanh</span>
+                        <asp:Label ID="lblCartCountBadge" runat="server"
+                            CssClass="badge rounded-pill text-bg-warning" Text="0"></asp:Label>
+                    </asp:LinkButton>
                 </div>
             </div>
         </nav>
 
         <!-- Hero Banner -->
-        <section class="container my-3">
-            <div class="hero-banner shadow-sm">
-                <img src="images/banner.jpg" alt="BOTANICA Banner" />
+        <section class="container my-4">
+            <div class="hero-banner">
+                <img src="images/banner.jpg" alt="Không gian xanh BOTANICA" />
                 <div class="hero-overlay">
-                    <div class="col-12 text-white">
-                        <h1 class="fw-bold mb-3"
-                            style="font-size: clamp(1.35rem, 2.8vw, 2.25rem); white-space: nowrap;">Mang Thiên Nhiên Vào Không Gian Sống</h1>
+                    <div class="text-white">
+                        <h1 class="hero-title mb-2">Mang Thiên Nhiên Vào Không Gian Sống</h1>
+                        <p class="hero-subtitle mb-4">Cây cảnh nội thất, cây phong thủy để bàn và chậu gốm tuyển chọn kèm hướng dẫn chăm sóc chi tiết.</p>
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a href="#products" class="btn btn-botanica px-4 py-2">Xem danh sách cây</a>
-                            <asp:LinkButton ID="btnToggleCart" runat="server" OnClick="btnToggleCart_Click"
-                                CssClass="btn btn-light px-4 py-2" CausesValidation="false">
-                                &#128722; Giỏ nhanh <asp:Label ID="lblCartCountBadge" runat="server"
-                                    CssClass="badge bg-warning text-dark ms-1" Text="0"></asp:Label>
-                            </asp:LinkButton>
-                            <a href="Cart.aspx" class="btn px-3 py-2 fw-semibold" style="background-color:#faf7f0; color:#1f3d2b; border:1px solid #e6dfd1;">Trang Giỏ hàng &rarr;</a>
+                            <a href="#products" class="btn btn-botanica px-4 py-2">Khám phá cây cảnh</a>
+                            <a href="Cart.aspx" class="btn btn-cream px-4 py-2">Mở giỏ hàng &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -106,87 +97,147 @@
 
         <!-- Error / Alert Box -->
         <div class="container">
-            <asp:Panel ID="pnlError" runat="server" Visible="false" CssClass="alert alert-danger">
+            <asp:Panel ID="pnlError" runat="server" Visible="false" CssClass="alert alert-danger rounded-3">
                 <asp:Label ID="lblError" runat="server"></asp:Label>
             </asp:Panel>
-            <asp:Panel ID="pnlSuccess" runat="server" Visible="false" CssClass="alert alert-success">
+            <asp:Panel ID="pnlSuccess" runat="server" Visible="false" CssClass="alert alert-success rounded-3">
                 <asp:Label ID="lblSuccess" runat="server"></asp:Label>
             </asp:Panel>
         </div>
+
+        <!-- Filter Toolbar -->
+        <section class="container mb-4">
+            <div class="filter-bar-card">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control form-control-sm"
+                            placeholder="Tìm tên cây cảnh..." aria-label="Tìm tên cây cảnh"></asp:TextBox>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-select form-select-sm"
+                            AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" aria-label="Danh mục cây cảnh"></asp:DropDownList>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="input-group input-group-sm">
+                            <asp:TextBox ID="txtMinPrice" runat="server" CssClass="form-control" placeholder="Giá từ" aria-label="Giá tối thiểu"></asp:TextBox>
+                            <asp:TextBox ID="txtMaxPrice" runat="server" CssClass="form-control" placeholder="Đến" aria-label="Giá tối đa"></asp:TextBox>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <asp:DropDownList ID="ddlMinStars" runat="server" CssClass="form-select form-select-sm"
+                            AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" aria-label="Lọc theo đánh giá">
+                            <asp:ListItem Value="0">Mọi đánh giá</asp:ListItem>
+                            <asp:ListItem Value="4">Từ 4 sao</asp:ListItem>
+                            <asp:ListItem Value="3">Từ 3 sao</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <asp:DropDownList ID="ddlSort" runat="server" CssClass="form-select form-select-sm"
+                            AutoPostBack="true" OnSelectedIndexChanged="FilterChanged" aria-label="Sắp xếp sản phẩm">
+                            <asp:ListItem Value="popular">Bán chạy nhất</asp:ListItem>
+                            <asp:ListItem Value="newest">Mới nhất</asp:ListItem>
+                            <asp:ListItem Value="price_asc">Giá tăng dần</asp:ListItem>
+                            <asp:ListItem Value="price_desc">Giá giảm dần</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-1 d-grid">
+                        <asp:Button ID="btnSearch" runat="server" Text="Lọc" OnClick="btnSearch_Click"
+                            CssClass="btn btn-botanica btn-sm" />
+                    </div>
+                    <div class="col-12 d-flex flex-wrap align-items-center gap-3 pt-1">
+                        <div class="form-check form-check-inline mb-0 small">
+                            <asp:CheckBox ID="chkNewOnly" runat="server" AutoPostBack="true" OnCheckedChanged="FilterChanged" CssClass="form-check-input" />
+                            <label class="form-check-label text-muted-botanica" for="<%= chkNewOnly.ClientID %>">Chỉ cây mới</label>
+                        </div>
+                        <div class="form-check form-check-inline mb-0 small">
+                            <asp:CheckBox ID="chkDiscountOnly" runat="server" AutoPostBack="true" OnCheckedChanged="FilterChanged" CssClass="form-check-input" />
+                            <label class="form-check-label text-muted-botanica" for="<%= chkDiscountOnly.ClientID %>">Đang giảm giá</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Product Grid & Cart -->
         <section class="container my-4" id="products">
             <div class="row g-4">
                 <!-- Danh sách sản phẩm -->
                 <div id="productGridCol" runat="server" class="col-12">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2 class="h4 fw-bold text-success mb-0">Sản phẩm cây cảnh</h2>
-                        <small class="text-muted">
+                    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+                        <h2 class="h3 fw-bold text-botanica mb-0">Bộ sưu tập cây cảnh</h2>
+                        <span class="small text-muted-botanica">
                             <asp:Label ID="lblTotalItems" runat="server"></asp:Label>
-                        </small>
+                        </span>
                     </div>
-                    <div class="row g-3">
+                    <div class="row g-3 g-lg-4">
                         <asp:Repeater ID="rptProducts" runat="server" OnItemCommand="rptProducts_ItemCommand">
                             <ItemTemplate>
                                 <div class="col-12 col-sm-6 col-md-4">
-                                    <div class="card product-card h-100 position-relative">
-                                        <span class="badge bg-danger position-absolute top-0 start-0 m-2"
+                                    <article class="card product-card h-100 position-relative">
+                                        <span class="badge-botanica-new position-absolute top-0 start-0 m-3"
                                             style="z-index:2;" runat="server"
                                             visible='<%# Convert.ToBoolean(Eval("LaSanPhamMoi")) %>'>Mới</span>
                                         <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>'
                                             class="product-img-wrap d-block">
-                                            <img src='<%# Eval("AnhDaiDien") %>' alt='<%# Eval("TenSanPham") %>' />
+                                            <img src='<%# Eval("AnhDaiDien") %>' alt='<%# Eval("TenSanPham") %>' loading="lazy" />
                                         </a>
-                                        <div class="card-body d-flex flex-column">
-                                            <div class="d-flex justify-content-between align-items-center">
-                                                <small class="text-muted"><%# Eval("TenDanhMuc") %></small>
-                                                <small class="text-warning fw-semibold" runat="server"
+                                        <div class="card-body p-3 d-flex flex-column">
+                                            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                                <span class="category-pill"><%# Eval("TenDanhMuc") %></span>
+                                                <small class="rating-text" runat="server"
                                                     visible='<%# Convert.ToInt32(Eval("ReviewCount")) > 0 %>'>
                                                     &#9733; <%# string.Format("{0:0.0}", Eval("AvgStars")) %> (<%# Eval("ReviewCount") %>)
                                                 </small>
                                             </div>
                                             <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>'
-                                                class="text-decoration-none text-dark">
-                                                <h6 class="fw-bold mt-1 mb-2" style="min-height: 40px;"><%# Eval("TenSanPham") %></h6>
+                                                class="text-decoration-none">
+                                                <h3 class="product-title mb-2"><%# Eval("TenSanPham") %></h3>
                                             </a>
-                                            <div class="mb-1">
+                                            <div class="d-flex align-items-baseline gap-2 mb-1">
                                                 <span class="price-current"><%# string.Format("{0:N0}đ", Eval("GiaBan")) %></span>
-                                                <small class="text-muted text-decoration-line-through ms-1"
+                                                <small class="price-original text-decoration-line-through"
                                                     runat="server" visible='<%# Eval("GiaGoc") != null %>'>
                                                     <%# Eval("GiaGoc") != null ? string.Format("{0:N0}đ", Eval("GiaGoc")) : "" %>
                                                 </small>
                                             </div>
-                                            <div class="small text-muted mb-3">Tồn kho: <strong><%# Eval("SoLuong") %></strong></div>
-                                            <div class="mt-auto d-flex gap-1">
+                                            <div class="small text-muted-botanica mb-3">Còn lại: <strong><%# Eval("SoLuong") %></strong> chậu</div>
+                                            <div class="mt-auto d-flex gap-2">
                                                 <asp:Button ID="btnAddCart" runat="server" Text="+ Thêm giỏ"
                                                     CommandName="AddToCart" CommandArgument='<%# Eval("MaSanPham") %>'
-                                                    CssClass="btn btn-botanica btn-sm flex-grow-1" />
+                                                    CssClass="btn btn-botanica btn-sm flex-grow-1 py-2" />
                                                 <asp:Button runat="server" Text="Mua ngay"
                                                     CommandName="BuyNow" CommandArgument='<%# Eval("MaSanPham") %>'
-                                                    CssClass="btn btn-outline-success btn-sm" />
+                                                    CssClass="btn btn-outline-botanica btn-sm py-2 px-3" />
                                             </div>
                                         </div>
-                                    </div>
+                                    </article>
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>
                     </div>
 
                     <!-- Phân trang -->
-                    <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+                    <nav class="store-pager" aria-label="Phân trang sản phẩm">
                         <asp:Button ID="btnPrevPage" runat="server" Text="&laquo; Trước" OnClick="btnPrevPage_Click"
-                            CssClass="btn btn-outline-success btn-sm" />
-                        <asp:Label ID="lblPageInfo" runat="server" CssClass="small fw-semibold px-2"></asp:Label>
+                            CssClass="btn btn-outline-botanica btn-sm px-3" />
+                        <asp:Label ID="lblPageInfo" runat="server" CssClass="store-pager-info"></asp:Label>
                         <asp:Button ID="btnNextPage" runat="server" Text="Sau &raquo;" OnClick="btnNextPage_Click"
-                            CssClass="btn btn-outline-success btn-sm" />
-                    </div>
+                            CssClass="btn btn-outline-botanica btn-sm px-3" />
+                    </nav>
                 </div>
 
                 <!-- Giỏ hàng & Đặt hàng nhanh -->
                 <asp:Panel ID="pnlCartSection" runat="server" Visible="false" CssClass="col-lg-4">
-                    <div class="card border-0 shadow-sm rounded-4 p-3 sticky-top" style="top: 80px;">
-                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
-                            <h5 class="fw-bold text-success mb-0">&#128722; Giỏ hàng nhanh</h5>
+                    <div class="surface-card p-3 p-md-4 sticky-top" style="top: 84px;">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                            <h5 class="fw-bold text-botanica mb-0 d-inline-flex align-items-center gap-2">
+                                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                                    <path d="M3 6h18" />
+                                    <path d="M16 10a4 4 0 0 1-8 0" />
+                                </svg>
+                                Giỏ hàng nhanh
+                            </h5>
                             <asp:LinkButton ID="btnCloseCart" runat="server" OnClick="btnCloseCart_Click"
                                 CssClass="btn-close" aria-label="Đóng" CausesValidation="false"></asp:LinkButton>
                         </div>
@@ -200,11 +251,11 @@
                                         <div class="d-flex align-items-center gap-1">
                                             <asp:LinkButton runat="server" CommandName="DecQty"
                                                 CommandArgument='<%# Eval("MaSanPham") %>'
-                                                CssClass="btn btn-outline-secondary btn-sm py-0 px-1">-</asp:LinkButton>
+                                                CssClass="btn btn-outline-secondary btn-sm qty-btn" aria-label="Giảm số lượng">-</asp:LinkButton>
                                             <span class="px-1 fw-semibold"><%# Eval("SoLuong") %></span>
                                             <asp:LinkButton runat="server" CommandName="IncQty"
                                                 CommandArgument='<%# Eval("MaSanPham") %>'
-                                                CssClass="btn btn-outline-secondary btn-sm py-0 px-1">+</asp:LinkButton>
+                                                CssClass="btn btn-outline-secondary btn-sm qty-btn" aria-label="Tăng số lượng">+</asp:LinkButton>
                                         </div>
                                     </ItemTemplate>
                                 </asp:TemplateField>
@@ -213,7 +264,7 @@
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" CommandName="RemoveItem"
                                             CommandArgument='<%# Eval("MaSanPham") %>'
-                                            CssClass="text-danger text-decoration-none fw-bold">&times;</asp:LinkButton>
+                                            CssClass="btn btn-sm btn-outline-danger qty-btn text-decoration-none fw-bold" aria-label="Xóa sản phẩm">&times;</asp:LinkButton>
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>
@@ -224,29 +275,29 @@
                             <asp:TextBox ID="txtPromoCode" runat="server" CssClass="form-control"
                                 placeholder="Mã giảm giá (VD: BOTANICA10)"></asp:TextBox>
                             <asp:Button ID="btnApplyPromo" runat="server" Text="Áp dụng"
-                                OnClick="btnApplyPromo_Click" CssClass="btn btn-outline-success" />
+                                OnClick="btnApplyPromo_Click" CssClass="btn btn-outline-botanica" />
                         </div>
                         <asp:Label ID="lblPromoMsg" runat="server" CssClass="small d-block mb-2"></asp:Label>
 
                         <!-- Danh sách mã khuyến mãi khả dụng -->
                         <asp:Panel ID="pnlAvailablePromos" runat="server" Visible="false"
-                            CssClass="mb-2 p-2 bg-light rounded-3">
-                            <div class="small fw-semibold text-success mb-1">Mã giảm giá hiện có:</div>
+                            CssClass="mb-3 p-2 rounded-3" style="background-color: var(--botanica-cream);">
+                            <div class="small fw-semibold text-botanica mb-1">Mã giảm giá hiện có:</div>
                             <asp:Repeater ID="rptAvailablePromos" runat="server" OnItemCommand="rptAvailablePromos_ItemCommand">
                                 <ItemTemplate>
                                     <div class="d-flex justify-content-between align-items-center small py-1 border-bottom">
                                         <div>
-                                            <span class="badge bg-success"><%# Eval("MaCode") %></span>
-                                            <span class="text-muted ms-1"><%# Eval("MoTaNgan") %></span>
+                                            <span class="badge-botanica-promo"><%# Eval("MaCode") %></span>
+                                            <span class="text-muted-botanica ms-1"><%# Eval("MoTaNgan") %></span>
                                         </div>
                                         <asp:LinkButton runat="server" CommandName="UsePromo" CommandArgument='<%# Eval("MaCode") %>'
-                                            CssClass="btn btn-link btn-sm p-0 text-success fw-semibold text-decoration-none">Dùng mã</asp:LinkButton>
+                                            CssClass="btn btn-link btn-sm p-0 text-botanica fw-semibold text-decoration-none">Dùng mã</asp:LinkButton>
                                     </div>
                                 </ItemTemplate>
                             </asp:Repeater>
                         </asp:Panel>
 
-                        <div class="small text-muted d-flex justify-content-between">
+                        <div class="small text-muted-botanica d-flex justify-content-between">
                             <span>Tạm tính:</span>
                             <asp:Label ID="lblSubTotal" runat="server" Text="0đ"></asp:Label>
                         </div>
@@ -254,11 +305,11 @@
                             <span>Giảm giá:</span>
                             <asp:Label ID="lblDiscount" runat="server" Text="0đ"></asp:Label>
                         </div>
-                        <div class="small text-muted d-flex justify-content-between">
+                        <div class="small text-muted-botanica d-flex justify-content-between">
                             <span>Phí vận chuyển (Miễn phí &ge; 500k):</span>
                             <asp:Label ID="lblShipFee" runat="server" Text="0đ"></asp:Label>
                         </div>
-                        <div class="d-flex justify-content-between fw-bold fs-5 text-success my-2">
+                        <div class="d-flex justify-content-between fw-bold fs-5 text-botanica my-2">
                             <span>Tổng tiền:</span>
                             <asp:Label ID="lblCartTotal" runat="server" Text="0đ"></asp:Label>
                         </div>
@@ -277,13 +328,19 @@
                             <asp:ListItem Value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</asp:ListItem>
                             <asp:ListItem Value="Thanh toán trực tuyến">Thanh toán trực tuyến</asp:ListItem>
                         </asp:DropDownList>
-                        <asp:Button ID="btnCheckout" runat="server" Text="Đặt hàng ngay" OnClick="btnCheckout_Click" CssClass="btn btn-botanica w-100 mb-2" />
-                        <a href="Cart.aspx" class="btn btn-outline-success btn-sm w-100">Mở trang Giỏ hàng đầy đủ</a>
+                        <asp:Button ID="btnCheckout" runat="server" Text="Đặt hàng ngay" OnClick="btnCheckout_Click" CssClass="btn btn-botanica w-100 mb-2 py-2" />
+                        <a href="Cart.aspx" class="btn btn-outline-botanica btn-sm w-100">Mở trang Giỏ hàng đầy đủ</a>
 
                         <!-- Hướng dẫn thanh toán chuyển khoản / trực tuyến -->
                         <asp:Panel ID="pnlPaymentGuide" runat="server" Visible="false"
-                            CssClass="mt-3 p-3 bg-light border border-success rounded-3 small">
-                            <div class="fw-bold text-success mb-1">&#128179; Hướng dẫn <asp:Label ID="lblPayMethodTitle" runat="server"></asp:Label></div>
+                            CssClass="mt-3 p-3 rounded-3 small" style="background-color: var(--botanica-sage-soft); border: 1px solid var(--botanica-sage);">
+                            <div class="fw-bold text-botanica mb-1 d-inline-flex align-items-center gap-1">
+                                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="14" x="2" y="5" rx="2" />
+                                    <line x1="2" x2="22" y1="10" y2="10" />
+                                </svg>
+                                Hướng dẫn <asp:Label ID="lblPayMethodTitle" runat="server"></asp:Label>
+                            </div>
                             <div>Ngân hàng: <strong>Vietcombank - CN TP.HCM</strong></div>
                             <div>Số tài khoản: <strong>1029384756</strong> (BOTANICA GARDEN)</div>
                             <div>Số tiền: <strong class="text-danger"><asp:Label ID="lblPayAmount" runat="server"></asp:Label></strong></div>
@@ -298,32 +355,52 @@
         <section class="container my-5">
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="p-4 bg-white rounded-4 shadow-sm h-100 border-top border-4 border-success">
-                        <h5 class="fw-bold text-success">&#127793; Về BOTANICA Garden</h5>
-                        <p class="small text-muted mb-2">Chuyên cung cấp cây cảnh văn phòng, cây phong thủy, chậu gốm sứ và giá thể trồng cây chất lượng cao với chính sách bảo hành cây khỏe 7 ngày.</p>
-                        <a href="Blog.aspx" class="small text-success fw-semibold text-decoration-none">Xem chi tiết &rarr;</a>
+                    <div class="editorial-card d-flex flex-column">
+                        <div class="editorial-icon-badge" aria-hidden="true">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 20h10" />
+                                <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                                <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+                                <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="h5 fw-bold text-botanica mb-2">Về BOTANICA Garden</h3>
+                        <p class="small text-muted-botanica mb-3">Chuyên cung cấp cây cảnh văn phòng, cây phong thủy, chậu gốm sứ và giá thể trồng cây chất lượng cao với chính sách bảo hành cây khỏe 7 ngày.</p>
+                        <a href="Blog.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Xem chi tiết &rarr;</a>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="p-4 bg-white rounded-4 shadow-sm h-100 border-top border-4 border-success">
-                        <h5 class="fw-bold text-success">&#128167; Cẩm nang chăm sóc</h5>
-                        <p class="small text-muted mb-2">Kiểm tra độ ẩm đất trước khi tưới, ưu tiên ánh sáng tán xạ cho cây nội thất và bón phân hữu cơ tan chậm định kỳ mỗi tháng.</p>
-                        <a href="Blog.aspx" class="small text-success fw-semibold text-decoration-none">Đọc các bài viết &rarr;</a>
+                    <div class="editorial-card d-flex flex-column">
+                        <div class="editorial-icon-badge" aria-hidden="true">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+                            </svg>
+                        </div>
+                        <h3 class="h5 fw-bold text-botanica mb-2">Cẩm nang chăm sóc</h3>
+                        <p class="small text-muted-botanica mb-3">Kiểm tra độ ẩm đất trước khi tưới, ưu tiên ánh sáng tán xạ cho cây nội thất và bón phân hữu cơ tan chậm định kỳ mỗi tháng.</p>
+                        <a href="Blog.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Đọc các bài viết &rarr;</a>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="p-4 bg-white rounded-4 shadow-sm h-100 border-top border-4 border-success">
-                        <h5 class="fw-bold text-success">&#128222; Liên hệ &amp; Hỗ trợ</h5>
-                        <p class="small text-muted mb-1">Địa chỉ: 256 Bình Thành, Q. Bình Tân, TP.HCM</p>
-                        <p class="small text-muted mb-2">Hotline: <strong>0838 369 639</strong> &bull; Email: <strong>admin@botanica.vn</strong></p>
-                        <a href="Blog.aspx#contact" class="small text-success fw-semibold text-decoration-none">Gửi câu hỏi / Liên hệ &rarr;</a>
+                    <div class="editorial-card d-flex flex-column">
+                        <div class="editorial-icon-badge" aria-hidden="true">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </div>
+                        <h3 class="h5 fw-bold text-botanica mb-2">Liên hệ &amp; Hỗ trợ</h3>
+                        <p class="small text-muted-botanica mb-1">Địa chỉ: 256 Bình Thành, Q. Bình Tân, TP.HCM</p>
+                        <p class="small text-muted-botanica mb-3">Hotline: <strong>0838 369 639</strong> &bull; Email: <strong>admin@botanica.vn</strong></p>
+                        <a href="Blog.aspx#contact" class="small text-botanica fw-semibold text-decoration-none mt-auto">Gửi câu hỏi / Liên hệ &rarr;</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <footer class="footer-botanica py-4 mt-5 text-center small">
-            &copy; 2026 BOTANICA
+            <div class="container">
+                &copy; 2026 BOTANICA Garden &bull; Không gian xanh cho ngôi nhà của bạn
+            </div>
         </footer>
     </form>
     <script src="Bootstrap/js/bootstrap.bundle.min.js"></script>
