@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -307,7 +307,7 @@ namespace BOTANICA_Web
             else if (e.CommandName == "BuyNow")
             {
                 CartHelper.AddOrUpdateCartItem(productId, 1);
-                Response.Redirect("Cart.aspx");
+                Response.Redirect("GioHang_ThanhToan.aspx");
             }
         }
 
@@ -447,7 +447,7 @@ namespace BOTANICA_Web
         {
             if (Session["MaTaiKhoan"] == null)
             {
-                Response.Redirect("Login.aspx?returnUrl=Default.aspx");
+                Response.Redirect("Login.aspx?returnUrl=Trangchu_Cua%20hang.aspx");
                 return;
             }
 
@@ -576,7 +576,7 @@ namespace BOTANICA_Web
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
-            Response.Redirect("Default.aspx");
+            Response.Redirect("Trangchu_Cua hang.aspx");
         }
     }
 }

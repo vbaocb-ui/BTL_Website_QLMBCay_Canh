@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Web.UI.WebControls;
 using BOTANICA_Web.Helpers;
@@ -15,7 +15,7 @@ namespace BOTANICA_Web
         {
             if (CurrentUserId <= 0)
             {
-                Response.Redirect("Login.aspx?returnUrl=CustomerProfile.aspx");
+                Response.Redirect("Login.aspx?returnUrl=TaiKhoanCaNhan_LichSuDonHang.aspx");
                 return;
             }
 
@@ -277,7 +277,7 @@ namespace BOTANICA_Web
                     {
                         CartHelper.AddOrUpdateCartItem(item.MaSanPham, item.SoLuong);
                     }
-                    Response.Redirect("Cart.aspx");
+                    Response.Redirect("GioHang_ThanhToan.aspx");
                 }
                 else if (e.CommandName == "CancelMyOrder" && dh.TrangThai == "Chờ xác nhận")
                 {
@@ -303,7 +303,7 @@ namespace BOTANICA_Web
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
-            Response.Redirect("Default.aspx");
+            Response.Redirect("Trangchu_Cua hang.aspx");
         }
     }
 }

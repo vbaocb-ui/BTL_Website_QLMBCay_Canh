@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\EntityFramework.6.5.2\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.2\build\EntityFramework.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -66,8 +66,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Admin.aspx" />
-    <Content Include="Blog.aspx" />
-    <Content Include="Cart.aspx" />
+    <Content Include="CamNangChamSocCay_LienHe.aspx" />
+    <Content Include="GioHang_ThanhToan.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -84,10 +84,10 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
-    <Content Include="CustomerProfile.aspx" />
-    <Content Include="Default.aspx" />
+    <Content Include="TaiKhoanCaNhan_LichSuDonHang.aspx" />
+    <Content Include="Trangchu_Cua hang.aspx" />
     <Content Include="Login.aspx" />
-    <Content Include="ProductDetail.aspx" />
+    <Content Include="ChiTietSanPham.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -104,35 +104,35 @@
     <Compile Include="Admin.aspx.designer.cs">
       <DependentUpon>Admin.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Blog.aspx.cs">
-      <DependentUpon>Blog.aspx</DependentUpon>
+    <Compile Include="CamNangChamSocCay_LienHe.aspx.cs">
+      <DependentUpon>CamNangChamSocCay_LienHe.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Blog.aspx.designer.cs">
-      <DependentUpon>Blog.aspx</DependentUpon>
+    <Compile Include="CamNangChamSocCay_LienHe.aspx.designer.cs">
+      <DependentUpon>CamNangChamSocCay_LienHe.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Cart.aspx.cs">
-      <DependentUpon>Cart.aspx</DependentUpon>
+    <Compile Include="GioHang_ThanhToan.aspx.cs">
+      <DependentUpon>GioHang_ThanhToan.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Cart.aspx.designer.cs">
-      <DependentUpon>Cart.aspx</DependentUpon>
+    <Compile Include="GioHang_ThanhToan.aspx.designer.cs">
+      <DependentUpon>GioHang_ThanhToan.aspx</DependentUpon>
     </Compile>
     <Compile Include="Helpers\AppDataStore.cs" />
     <Compile Include="Helpers\CartHelper.cs" />
-    <Compile Include="CustomerProfile.aspx.cs">
-      <DependentUpon>CustomerProfile.aspx</DependentUpon>
+    <Compile Include="TaiKhoanCaNhan_LichSuDonHang.aspx.cs">
+      <DependentUpon>TaiKhoanCaNhan_LichSuDonHang.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="CustomerProfile.aspx.designer.cs">
-      <DependentUpon>CustomerProfile.aspx</DependentUpon>
+    <Compile Include="TaiKhoanCaNhan_LichSuDonHang.aspx.designer.cs">
+      <DependentUpon>TaiKhoanCaNhan_LichSuDonHang.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Default.aspx.cs">
-      <DependentUpon>Default.aspx</DependentUpon>
+    <Compile Include="Trangchu_Cua hang.aspx.cs">
+      <DependentUpon>Trangchu_Cua hang.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Default.aspx.designer.cs">
-      <DependentUpon>Default.aspx</DependentUpon>
+    <Compile Include="Trangchu_Cua hang.aspx.designer.cs">
+      <DependentUpon>Trangchu_Cua hang.aspx</DependentUpon>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
@@ -141,12 +141,12 @@
     <Compile Include="Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ProductDetail.aspx.cs">
-      <DependentUpon>ProductDetail.aspx</DependentUpon>
+    <Compile Include="ChiTietSanPham.aspx.cs">
+      <DependentUpon>ChiTietSanPham.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ProductDetail.aspx.designer.cs">
-      <DependentUpon>ProductDetail.aspx</DependentUpon>
+    <Compile Include="ChiTietSanPham.aspx.designer.cs">
+      <DependentUpon>ChiTietSanPham.aspx</DependentUpon>
     </Compile>
     <Compile Include="Model\ChiTietDonHang.cs" />
     <Compile Include="Model\ChiTietGioHang.cs" />

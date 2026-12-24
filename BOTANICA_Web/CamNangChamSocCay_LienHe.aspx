@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Blog.aspx.cs" Inherits="BOTANICA_Web.Blog" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CamNangChamSocCay_LienHe.aspx.cs" Inherits="BOTANICA_Web.Blog" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -13,9 +13,9 @@
     <form id="form1" runat="server">
         <div class="container py-4">
             <div class="page-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Quay lại cửa hàng</a>
+                <a href="Trangchu_Cua hang.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Quay lại cửa hàng</a>
                 <h4 class="fw-bold text-botanica mb-0">Cẩm nang chăm sóc cây &amp; Liên hệ</h4>
-                <a href="Cart.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
+                <a href="GioHang_ThanhToan.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
                     <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                         <path d="M3 6h18" />

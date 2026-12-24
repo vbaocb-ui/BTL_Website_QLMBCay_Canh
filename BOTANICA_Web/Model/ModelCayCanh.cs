@@ -7,6 +7,7 @@ namespace BOTANICA_Web.Model
 {
     public partial class ModelCayCanh : DbContext
     {
+        /// <summary>Khởi tạo DbContext kết nối tới CSDL SQL Server theo chuỗi kết nối ModelCayCanh.</summary>
         public ModelCayCanh()
             : base("name=ModelCayCanh")
         {
@@ -25,6 +26,7 @@ namespace BOTANICA_Web.Model
         public virtual DbSet<TaiKhoan> TaiKhoan { get; set; }
         public virtual DbSet<ThanhToan> ThanhToan { get; set; }
 
+        /// <summary>Cấu hình kiểu dữ liệu, độ chính xác số thập phân và quan hệ giữa các bảng trong Entity Framework.</summary>
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<ChiTietDonHang>()

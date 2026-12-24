@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
@@ -89,7 +89,7 @@ namespace BOTANICA_Web
                     if (string.Equals(tk.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase))
                         Response.Redirect("Admin.aspx");
                     else
-                        Response.Redirect("Default.aspx");
+                        Response.Redirect("Trangchu_Cua hang.aspx");
                 }
             }
             catch (Exception ex)

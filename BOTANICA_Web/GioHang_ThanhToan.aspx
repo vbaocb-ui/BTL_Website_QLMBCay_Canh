@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Cart.aspx.cs" Inherits="BOTANICA_Web.Cart" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="GioHang_ThanhToan.aspx.cs" Inherits="BOTANICA_Web.Cart" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -13,7 +13,7 @@
     <form id="form1" runat="server">
         <div class="container py-4">
             <div class="page-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Tiếp tục mua sắm</a>
+                <a href="Trangchu_Cua hang.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Tiếp tục mua sắm</a>
                 <h4 class="fw-bold text-botanica mb-0 d-inline-flex align-items-center gap-2">
                     <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
@@ -23,8 +23,8 @@
                     Giỏ hàng &amp; Thanh toán
                 </h4>
                 <div class="d-flex gap-2">
-                    <a href="Blog.aspx" class="btn btn-outline-botanica btn-sm">Cẩm nang &amp; Liên hệ</a>
-                    <a href="CustomerProfile.aspx" class="btn btn-outline-botanica btn-sm">Tài khoản &amp; Đơn hàng</a>
+                    <a href="CamNangChamSocCay_LienHe.aspx" class="btn btn-outline-botanica btn-sm">Cẩm nang &amp; Liên hệ</a>
+                    <a href="TaiKhoanCaNhan_LichSuDonHang.aspx" class="btn btn-outline-botanica btn-sm">Tài khoản &amp; Đơn hàng</a>
                 </div>
             </div>
 
