@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="BOTANICA_Web.Default" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Trangchu_Cua hang.aspx.cs" Inherits="BOTANICA_Web.Default" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -24,12 +24,12 @@
                         </svg>
                         BOTANICA Garden
                     </span>
-                    <a href="Blog.aspx" class="top-link">Cẩm nang &amp; Liên hệ</a>
-                    <a href="Cart.aspx" class="top-link">Giỏ hàng &amp; Thanh toán</a>
+                    <a href="CamNangChamSocCay_LienHe.aspx" class="top-link">Cẩm nang &amp; Liên hệ</a>
+                    <a href="GioHang_ThanhToan.aspx" class="top-link">Giỏ hàng &amp; Thanh toán</a>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <asp:Label ID="lblUser" runat="server" CssClass="small"></asp:Label>
-                    <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="CustomerProfile.aspx" Visible="false"
+                    <asp:HyperLink ID="lnkProfile" runat="server" NavigateUrl="TaiKhoanCaNhan_LichSuDonHang.aspx" Visible="false"
                         CssClass="btn btn-sm btn-outline-light py-0 px-2">Tài khoản &amp; Đơn hàng</asp:HyperLink>
                     <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="Login.aspx"
                         CssClass="btn btn-sm btn-outline-light py-0 px-2">Đăng nhập / Đăng ký</asp:HyperLink>
@@ -44,7 +44,7 @@
         <!-- Navbar -->
         <nav class="navbar navbar-expand-lg navbar-botanica sticky-top">
             <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <a class="brand-logo" href="Default.aspx">
+                <a class="brand-logo" href="Trangchu_Cua hang.aspx">
                     <div class="brand-circle" aria-hidden="true">
                         <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M7 20h10" />
@@ -61,8 +61,8 @@
 
                 <div class="d-flex flex-wrap align-items-center gap-3">
                     <a href="#products" class="text-decoration-none fw-semibold small text-botanica d-none d-md-inline">Sản phẩm</a>
-                    <a href="Blog.aspx" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Cẩm nang</a>
-                    <a href="Blog.aspx#contact" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Liên hệ</a>
+                    <a href="CamNangChamSocCay_LienHe.aspx" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Cẩm nang</a>
+                    <a href="CamNangChamSocCay_LienHe.aspx#contact" class="text-decoration-none fw-semibold small text-muted-botanica d-none d-md-inline">Liên hệ</a>
                     <asp:LinkButton ID="btnToggleCart" runat="server" OnClick="btnToggleCart_Click"
                         CssClass="btn btn-cream btn-sm d-inline-flex align-items-center gap-2 px-3 py-2" CausesValidation="false">
                         <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -88,7 +88,7 @@
                         <p class="hero-subtitle mb-4">Cây cảnh nội thất, cây phong thủy để bàn và chậu gốm tuyển chọn kèm hướng dẫn chăm sóc chi tiết.</p>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <a href="#products" class="btn btn-botanica px-4 py-2">Khám phá cây cảnh</a>
-                            <a href="Cart.aspx" class="btn btn-cream px-4 py-2">Mở giỏ hàng &rarr;</a>
+                            <a href="GioHang_ThanhToan.aspx" class="btn btn-cream px-4 py-2">Mở giỏ hàng &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -177,7 +177,7 @@
                                         <span class="badge-botanica-new position-absolute top-0 start-0 m-3"
                                             style="z-index:2;" runat="server"
                                             visible='<%# Convert.ToBoolean(Eval("LaSanPhamMoi")) %>'>Mới</span>
-                                        <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>'
+                                        <a href='<%# "ChiTietSanPham.aspx?id=" + Eval("MaSanPham") %>'
                                             class="product-img-wrap d-block">
                                             <img src='<%# Eval("AnhDaiDien") %>' alt='<%# Eval("TenSanPham") %>' loading="lazy" />
                                         </a>
@@ -189,7 +189,7 @@
                                                     &#9733; <%# string.Format("{0:0.0}", Eval("AvgStars")) %> (<%# Eval("ReviewCount") %>)
                                                 </small>
                                             </div>
-                                            <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>'
+                                            <a href='<%# "ChiTietSanPham.aspx?id=" + Eval("MaSanPham") %>'
                                                 class="text-decoration-none">
                                                 <h3 class="product-title mb-2"><%# Eval("TenSanPham") %></h3>
                                             </a>
@@ -329,7 +329,7 @@
                             <asp:ListItem Value="Thanh toán trực tuyến">Thanh toán trực tuyến</asp:ListItem>
                         </asp:DropDownList>
                         <asp:Button ID="btnCheckout" runat="server" Text="Đặt hàng ngay" OnClick="btnCheckout_Click" CssClass="btn btn-botanica w-100 mb-2 py-2" />
-                        <a href="Cart.aspx" class="btn btn-outline-botanica btn-sm w-100">Mở trang Giỏ hàng đầy đủ</a>
+                        <a href="GioHang_ThanhToan.aspx" class="btn btn-outline-botanica btn-sm w-100">Mở trang Giỏ hàng đầy đủ</a>
 
                         <!-- Hướng dẫn thanh toán chuyển khoản / trực tuyến -->
                         <asp:Panel ID="pnlPaymentGuide" runat="server" Visible="false"
@@ -366,7 +366,7 @@
                         </div>
                         <h3 class="h5 fw-bold text-botanica mb-2">Về BOTANICA Garden</h3>
                         <p class="small text-muted-botanica mb-3">Chuyên cung cấp cây cảnh văn phòng, cây phong thủy, chậu gốm sứ và giá thể trồng cây chất lượng cao với chính sách bảo hành cây khỏe 7 ngày.</p>
-                        <a href="Blog.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Xem chi tiết &rarr;</a>
+                        <a href="CamNangChamSocCay_LienHe.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Xem chi tiết &rarr;</a>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -378,7 +378,7 @@
                         </div>
                         <h3 class="h5 fw-bold text-botanica mb-2">Cẩm nang chăm sóc</h3>
                         <p class="small text-muted-botanica mb-3">Kiểm tra độ ẩm đất trước khi tưới, ưu tiên ánh sáng tán xạ cho cây nội thất và bón phân hữu cơ tan chậm định kỳ mỗi tháng.</p>
-                        <a href="Blog.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Đọc các bài viết &rarr;</a>
+                        <a href="CamNangChamSocCay_LienHe.aspx" class="small text-botanica fw-semibold text-decoration-none mt-auto">Đọc các bài viết &rarr;</a>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -391,7 +391,7 @@
                         <h3 class="h5 fw-bold text-botanica mb-2">Liên hệ &amp; Hỗ trợ</h3>
                         <p class="small text-muted-botanica mb-1">Địa chỉ: 256 Bình Thành, Q. Bình Tân, TP.HCM</p>
                         <p class="small text-muted-botanica mb-3">Hotline: <strong>0838 369 639</strong> &bull; Email: <strong>admin@botanica.vn</strong></p>
-                        <a href="Blog.aspx#contact" class="small text-botanica fw-semibold text-decoration-none mt-auto">Gửi câu hỏi / Liên hệ &rarr;</a>
+                        <a href="CamNangChamSocCay_LienHe.aspx#contact" class="small text-botanica fw-semibold text-decoration-none mt-auto">Gửi câu hỏi / Liên hệ &rarr;</a>
                     </div>
                 </div>
             </div>

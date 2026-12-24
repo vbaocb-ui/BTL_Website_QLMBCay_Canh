@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Web.UI.WebControls;
 using BOTANICA_Web.Helpers;
@@ -160,7 +160,7 @@ namespace BOTANICA_Web
         protected void btnBuyNow_Click(object sender, EventArgs e)
         {
             if (AddCurrentProductToCart(out _))
-                Response.Redirect("Cart.aspx");
+                Response.Redirect("GioHang_ThanhToan.aspx");
         }
 
         /// <summary>Gửi mới hoặc cập nhật đánh giá sản phẩm (yêu cầu đã mua và hoàn thành đơn hàng).</summary>

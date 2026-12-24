@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="CustomerProfile.aspx.cs" Inherits="BOTANICA_Web.CustomerProfile" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TaiKhoanCaNhan_LichSuDonHang.aspx.cs" Inherits="BOTANICA_Web.CustomerProfile" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -18,8 +18,8 @@
                     <small class="text-muted-botanica">Quản lý thông tin, sổ địa chỉ giao hàng và theo dõi đơn đặt hàng</small>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">Cửa hàng</a>
-                    <a href="Cart.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
+                    <a href="Trangchu_Cua hang.aspx" class="btn btn-outline-botanica btn-sm">Cửa hàng</a>
+                    <a href="GioHang_ThanhToan.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
                         <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                             <path d="M3 6h18" />

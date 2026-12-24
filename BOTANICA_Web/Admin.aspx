@@ -89,7 +89,7 @@
                         </strong></small>
                 </div>
                 <div class="d-flex gap-2">
-                    <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">Xem trang bán hàng</a>
+                    <a href="Trangchu_Cua hang.aspx" class="btn btn-outline-botanica btn-sm">Xem trang bán hàng</a>
                     <asp:Button ID="btnLogout" runat="server" Text="Đăng xuất" OnClick="btnLogout_Click"
                         CssClass="btn btn-danger btn-sm" CausesValidation="false" />
                 </div>
@@ -997,6 +997,7 @@
     </form>
 
     <script type="text/javascript">
+        // Đọc file ảnh vừa chọn từ máy và hiển thị xem trước ngay trên form sản phẩm
         function xemTruocAnh(input) {
             var box = document.getElementById('<%= previewBox.ClientID %>');
             var img = document.getElementById('<%= imgPreview.ClientID %>');

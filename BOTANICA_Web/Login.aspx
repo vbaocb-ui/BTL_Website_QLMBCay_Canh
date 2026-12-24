@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="BOTANICA_Web.Login" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="BOTANICA_Web.Login" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -15,7 +15,7 @@
             <div class="row justify-content-center">
                 <div class="col-md-5">
                     <div class="text-center mb-4">
-                        <a href="Default.aspx" class="text-decoration-none d-inline-flex flex-column align-items-center">
+                        <a href="Trangchu_Cua hang.aspx" class="text-decoration-none d-inline-flex flex-column align-items-center">
                             <span class="brand-circle mb-2" aria-hidden="true">
                                 <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M7 20h10" />

@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ProductDetail.aspx.cs" Inherits="BOTANICA_Web.ProductDetail" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ChiTietSanPham.aspx.cs" Inherits="BOTANICA_Web.ProductDetail" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -13,10 +13,10 @@
     <form id="form1" runat="server">
         <div class="container py-4">
             <div class="page-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Quay lại cửa hàng</a>
-                <a href="Default.aspx" class="brand-name text-decoration-none fs-5">botanica</a>
+                <a href="Trangchu_Cua hang.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Quay lại cửa hàng</a>
+                <a href="Trangchu_Cua hang.aspx" class="brand-name text-decoration-none fs-5">botanica</a>
                 <div class="d-flex gap-2">
-                    <a href="Cart.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
+                    <a href="GioHang_ThanhToan.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
                         <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                             <path d="M3 6h18" />
@@ -24,7 +24,7 @@
                         </svg>
                         Giỏ hàng <asp:Label ID="lblCartCount" runat="server" CssClass="badge rounded-pill text-bg-warning ms-1" Text="0"></asp:Label>
                     </a>
-                    <a href="CustomerProfile.aspx" class="btn btn-outline-botanica btn-sm">Tài khoản</a>
+                    <a href="TaiKhoanCaNhan_LichSuDonHang.aspx" class="btn btn-outline-botanica btn-sm">Tài khoản</a>
                 </div>
             </div>
 
@@ -147,7 +147,7 @@
                         <asp:Repeater ID="rptRelated" runat="server">
                             <ItemTemplate>
                                 <div class="col-6 col-md-3">
-                                    <a href='<%# "ProductDetail.aspx?id=" + Eval("MaSanPham") %>' class="text-decoration-none">
+                                    <a href='<%# "ChiTietSanPham.aspx?id=" + Eval("MaSanPham") %>' class="text-decoration-none">
                                         <div class="product-card h-100">
                                             <div class="product-img-wrap" style="height:155px;">
                                                 <img src='<%# Eval("AnhDaiDien") %>' alt='<%# Eval("TenSanPham") %>' loading="lazy" />
@@ -167,6 +167,7 @@
         </div>
     </form>
     <script type="text/javascript">
+        // Đổi ảnh hiển thị chính khi người dùng bấm vào ảnh thu nhỏ trong thư viện ảnh
         function doiAnhChinh(src) {
             var mainImg = document.getElementById('<%= imgMain.ClientID %>');
             if (mainImg) mainImg.src = src;

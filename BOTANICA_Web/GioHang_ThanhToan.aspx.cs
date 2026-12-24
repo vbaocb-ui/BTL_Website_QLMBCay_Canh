@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -232,7 +232,7 @@ namespace BOTANICA_Web
         {
             if (Session["MaTaiKhoan"] == null)
             {
-                Response.Redirect("Login.aspx?returnUrl=Cart.aspx");
+                Response.Redirect("Login.aspx?returnUrl=GioHang_ThanhToan.aspx");
                 return;
             }
 

@@ -357,6 +357,7 @@ namespace BOTANICA_Web
             return "images/" + fileName;
         }
 
+        /// <summary>Lưu file ảnh sản phẩm chính tải lên từ control fuAnhSP.</summary>
         private string UploadHinhAnh(string anhMacDinh) => UploadHinhAnh(fuAnhSP, anhMacDinh);
 
         /// <summary>Lưu mới hoặc cập nhật thông tin sản phẩm cây cảnh.</summary>
@@ -1496,7 +1497,7 @@ namespace BOTANICA_Web
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             Session.Clear();
-            Response.Redirect("Default.aspx");
+            Response.Redirect("Trangchu_Cua hang.aspx");
         }
     }
 }
