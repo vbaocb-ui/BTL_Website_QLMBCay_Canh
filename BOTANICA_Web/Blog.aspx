@@ -7,31 +7,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cẩm nang chăm sóc cây &amp; Liên hệ • BOTANICA</title>
     <link href="Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/style.css?v=4" rel="stylesheet" />
 </head>
-<body class="bg-light">
+<body>
     <form id="form1" runat="server">
         <div class="container py-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-2 border-bottom">
-                <a href="Default.aspx" class="btn btn-outline-success btn-sm">&laquo; Quay lại cửa hàng</a>
-                <h4 class="fw-bold text-success mb-0">CẨM NANG CHĂM SÓC CÂY &amp; LIÊN HỆ</h4>
-                <a href="Cart.aspx" class="btn btn-success btn-sm">
-                    &#128722; Giỏ hàng <asp:Label ID="lblCartCount" runat="server" CssClass="badge bg-warning text-dark ms-1" Text="0"></asp:Label>
+            <div class="page-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                <a href="Default.aspx" class="btn btn-outline-botanica btn-sm">&laquo; Quay lại cửa hàng</a>
+                <h4 class="fw-bold text-botanica mb-0">Cẩm nang chăm sóc cây &amp; Liên hệ</h4>
+                <a href="Cart.aspx" class="btn btn-botanica btn-sm d-inline-flex align-items-center gap-1">
+                    <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                        <path d="M3 6h18" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    Giỏ hàng <asp:Label ID="lblCartCount" runat="server" CssClass="badge rounded-pill text-bg-warning ms-1" Text="0"></asp:Label>
                 </a>
             </div>
 
             <!-- Danh sách bài viết cẩm nang -->
-            <h5 class="fw-bold text-success mb-3">&#127793; Bài viết &amp; Mẹo chăm sóc cây cảnh</h5>
+            <h5 class="fw-bold text-botanica mb-3 d-inline-flex align-items-center gap-2">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 20h10" />
+                    <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                    <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+                    <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+                </svg>
+                Bài viết &amp; Mẹo chăm sóc cây cảnh
+            </h5>
             <div class="row g-4 mb-5">
                 <asp:Repeater ID="rptBlogPosts" runat="server">
                     <ItemTemplate>
                         <div class="col-md-4">
-                            <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-                                <img src='<%# Eval("HinhAnh") %>' alt='<%# Eval("TieuDe") %>' style="height:190px; object-fit:cover;" class="card-img-top" />
+                            <div class="product-card d-flex flex-column">
+                                <img src='<%# Eval("HinhAnh") %>' alt='<%# Eval("TieuDe") %>' class="card-img-top blog-card-img" loading="lazy" />
                                 <div class="card-body d-flex flex-column">
-                                    <span class="badge bg-success align-self-start mb-2"><%# Eval("ChuDe") %></span>
+                                    <span class="category-pill align-self-start mb-2"><%# Eval("ChuDe") %></span>
                                     <h6 class="fw-bold"><%# Eval("TieuDe") %></h6>
-                                    <p class="small text-muted mb-2"><%# Eval("TomTat") %></p>
+                                    <p class="small text-muted-botanica mb-2"><%# Eval("TomTat") %></p>
                                     <p class="small text-dark mt-auto mb-0"><%# Eval("NoiDung") %></p>
                                 </div>
                             </div>
@@ -41,12 +54,17 @@
             </div>
 
             <!-- Form Liên hệ / Hỗ trợ trực tuyến -->
-            <div class="card border-0 shadow-sm rounded-4 p-4" id="contact">
+            <div class="surface-card p-4" id="contact">
                 <div class="row g-4">
                     <div class="col-md-5">
-                        <h5 class="fw-bold text-success mb-3">&#128222; Thông tin BOTANICA Garden</h5>
-                        <p class="small text-muted">Bạn cần tư vấn chọn cây hợp phong thủy, cây văn phòng hay hỗ trợ đơn hàng? Hãy gửi tin nhắn cho chúng tôi.</p>
-                        <ul class="list-unstyled small text-muted">
+                        <h5 class="fw-bold text-botanica mb-3 d-inline-flex align-items-center gap-2">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            Thông tin BOTANICA Garden
+                        </h5>
+                        <p class="small text-muted-botanica">Bạn cần tư vấn chọn cây hợp phong thủy, cây văn phòng hay hỗ trợ đơn hàng? Hãy gửi tin nhắn cho chúng tôi.</p>
+                        <ul class="list-unstyled small text-muted-botanica">
                             <li class="mb-2"><strong>Địa chỉ:</strong> 256 Bình Thành, Q. Bình Tân, TP.HCM</li>
                             <li class="mb-2"><strong>Hotline:</strong> 0838 369 639</li>
                             <li class="mb-2"><strong>Email:</strong> admin@botanica.vn</li>
@@ -54,7 +72,7 @@
                         </ul>
                     </div>
                     <div class="col-md-7">
-                        <h5 class="fw-bold text-success mb-3">Gửi tin nhắn liên hệ / Hỗ trợ</h5>
+                        <h5 class="fw-bold text-botanica mb-3">Gửi tin nhắn liên hệ / Hỗ trợ</h5>
                         <asp:Panel ID="pnlContactMsg" runat="server" Visible="false" CssClass="alert alert-success py-2 small">
                             <asp:Label ID="lblContactMsg" runat="server"></asp:Label>
                         </asp:Panel>
