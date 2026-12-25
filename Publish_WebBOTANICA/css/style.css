@@ -1,0 +1,741 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap');
+
+:root {
+    --botanica-green: #234927;
+    --botanica-green-dark: #162E19;
+    --botanica-sage: #587556;
+    --botanica-sage-soft: #E9EFE6;
+    --botanica-terracotta: #C25E3B;
+    --botanica-cream: #F8F6F0;
+    --botanica-surface: #FFFFFF;
+    --botanica-border: #DCE3D8;
+    --botanica-text: #1B271C;
+    --botanica-muted: #526153;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-sm: 0 6px 20px rgba(22, 46, 25, 0.05);
+    --shadow-md: 0 14px 32px rgba(22, 46, 25, 0.11);
+    --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+::selection {
+    background-color: var(--botanica-sage-soft);
+    color: var(--botanica-green-dark);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--botanica-cream);
+    color: var(--botanica-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--botanica-text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--botanica-green);
+    outline-offset: 2px;
+}
+
+/* Shared inline SVG icon sizing */
+.icon-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+}
+
+.icon-svg-sm {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    vertical-align: -0.12em;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: var(--botanica-green-dark);
+    color: #E7EFE5;
+    font-size: 0.84rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-bar a.top-link {
+    color: #DCE7DA;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.top-bar a.top-link:hover {
+    color: #FFFFFF;
+}
+
+/* Navbar */
+.navbar-botanica {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--botanica-border);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--botanica-sage);
+    background-color: var(--botanica-sage-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--botanica-green);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.brand-logo:hover .brand-circle {
+    background-color: var(--botanica-green);
+    color: #FFFFFF;
+    transform: rotate(-6deg);
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--botanica-green-dark);
+    font-size: 1.4rem;
+    line-height: 1.1;
+}
+
+.brand-slogan {
+    font-size: 0.73rem;
+    color: var(--botanica-sage);
+    letter-spacing: 0.02em;
+}
+
+.nav-search-wrap {
+    max-width: 440px;
+    width: 100%;
+}
+
+/* Hero Banner */
+.hero-banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 280px;
+    background-color: var(--botanica-green-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    filter: brightness(0.68) saturate(1.05);
+    display: block;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 2rem 2.75rem;
+    background: linear-gradient(
+        100deg,
+        rgba(17, 36, 19, 0.88) 0%,
+        rgba(17, 36, 19, 0.62) 48%,
+        rgba(17, 36, 19, 0.18) 100%
+    );
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+    line-height: 1.2;
+    max-width: 18ch;
+}
+
+.hero-subtitle {
+    color: rgba(244, 248, 242, 0.9);
+    font-size: 0.98rem;
+    max-width: 48ch;
+}
+
+/* Filter Toolbar */
+.filter-bar-card {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-bar-card .form-control,
+.filter-bar-card .form-select {
+    border-color: var(--botanica-border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--botanica-text);
+}
+
+.filter-bar-card .form-control:focus,
+.filter-bar-card .form-select:focus {
+    border-color: var(--botanica-green);
+    box-shadow: 0 0 0 0.2rem rgba(35, 73, 39, 0.14);
+}
+
+/* Buttons */
+.btn-botanica {
+    background-color: var(--botanica-green);
+    border-color: var(--botanica-green);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-botanica:hover,
+.btn-botanica:focus-visible {
+    background-color: var(--botanica-green-dark);
+    border-color: var(--botanica-green-dark);
+    color: #FFFFFF;
+}
+
+.btn-outline-botanica {
+    border-color: var(--botanica-green);
+    color: var(--botanica-green);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-botanica:hover,
+.btn-outline-botanica:focus-visible {
+    background-color: var(--botanica-green);
+    border-color: var(--botanica-green);
+    color: #FFFFFF;
+}
+
+.btn-cream {
+    background-color: var(--botanica-cream);
+    border: 1px solid var(--botanica-border);
+    color: var(--botanica-green-dark);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+}
+
+.btn-cream:hover {
+    background-color: #FFFFFF;
+    color: var(--botanica-green-dark);
+}
+
+/* Product Cards */
+.product-card {
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--botanica-surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--botanica-sage);
+}
+
+.product-img-wrap {
+    height: 225px;
+    overflow: hidden;
+    background-color: var(--botanica-sage-soft);
+    position: relative;
+}
+
+.product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-img-wrap img {
+    transform: scale(1.04);
+}
+
+.badge-botanica-promo {
+    background-color: var(--botanica-green);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25em 0.6em;
+    border-radius: 6px;
+}
+
+.rating-text {
+    color: #9A5B00;
+    font-weight: 600;
+}
+
+.qty-btn {
+    min-width: 28px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.45rem;
+}
+
+.thumb-btn {
+    padding: 0;
+    border: 1px solid var(--botanica-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.thumb-btn:hover,
+.thumb-btn:focus-visible {
+    border-color: var(--botanica-green);
+    transform: translateY(-1px);
+}
+
+.thumb-btn img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-main-img {
+    max-height: 380px;
+    object-fit: cover;
+    border: 1px solid var(--botanica-border);
+}
+
+.blog-card-img {
+    height: 195px;
+    object-fit: cover;
+}
+
+.badge-botanica-new {
+    background-color: var(--botanica-terracotta);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.35em 0.7em;
+    border-radius: 999px;
+}
+
+.category-pill {
+    display: inline-block;
+    background-color: var(--botanica-sage-soft);
+    color: var(--botanica-green);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.2em 0.65em;
+    border-radius: 999px;
+}
+
+.product-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: var(--botanica-text);
+    min-height: 2.7em;
+}
+
+.price-current {
+    color: var(--botanica-green);
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.price-original {
+    color: var(--botanica-muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Editorial & Support Cards */
+.editorial-card {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.editorial-card:hover {
+    border-color: var(--botanica-sage);
+    transform: translateY(-2px);
+}
+
+.editorial-icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: var(--botanica-sage-soft);
+    color: var(--botanica-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.9rem;
+}
+
+/* Cart Panel & Surface Cards */
+.surface-card {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-header-bar {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-kpi-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--botanica-border);
+    background: var(--botanica-surface);
+    box-shadow: var(--shadow-sm);
+    padding: 1.15rem 1.25rem;
+    height: 100%;
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--botanica-muted);
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--botanica-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Global Form, Table & Nav Pill Polish */
+.form-control,
+.form-select {
+    border-color: var(--botanica-border);
+    border-radius: 8px;
+    color: var(--botanica-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--botanica-green);
+    box-shadow: 0 0 0 0.2rem rgba(35, 73, 39, 0.14);
+}
+
+.table {
+    --bs-table-border-color: var(--botanica-border);
+    color: var(--botanica-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.table > thead > tr > th {
+    background-color: var(--botanica-cream);
+    color: var(--botanica-green-dark);
+    font-weight: 700;
+    font-size: 0.84rem;
+    border-bottom-width: 1px;
+}
+
+.nav-pills .nav-link {
+    color: var(--botanica-text);
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.45rem 0.9rem;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: var(--botanica-sage-soft);
+    border-color: var(--botanica-sage);
+    color: var(--botanica-green-dark);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--botanica-green);
+    border-color: var(--botanica-green);
+    color: #FFFFFF;
+}
+
+.bg-botanica-soft {
+    background-color: var(--botanica-sage-soft) !important;
+}
+
+.bg-botanica-cream {
+    background-color: var(--botanica-cream) !important;
+}
+
+.text-botanica {
+    color: var(--botanica-green) !important;
+}
+
+.text-muted-botanica {
+    color: var(--botanica-muted) !important;
+}
+
+/* GridView Pagination (.pagination-ys) */
+tr.pagination-ys > td {
+    border-bottom: none !important;
+    padding-top: 1.15rem !important;
+    padding-bottom: 0.25rem !important;
+    background-color: transparent !important;
+}
+
+.pagination-ys table {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 6px 0;
+}
+
+.pagination-ys table > tbody > tr > td {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.pagination-ys a,
+.pagination-ys span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pagination-ys a {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    color: var(--botanica-text);
+}
+
+.pagination-ys a:hover {
+    background-color: var(--botanica-sage-soft);
+    border-color: var(--botanica-sage);
+    color: var(--botanica-green-dark);
+}
+
+.pagination-ys span {
+    background-color: var(--botanica-green);
+    border: 1px solid var(--botanica-green);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(35, 73, 39, 0.2);
+}
+
+/* Storefront Pager */
+.store-pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 2rem;
+}
+
+.store-pager-info {
+    background-color: var(--botanica-surface);
+    border: 1px solid var(--botanica-border);
+    border-radius: 8px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--botanica-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Table Action Buttons */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.68rem;
+    min-height: 30px;
+    border-radius: 7px;
+    line-height: 1.25;
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-action-primary {
+    background-color: var(--botanica-sage-soft);
+    border-color: rgba(35, 73, 39, 0.28);
+    color: var(--botanica-green-dark);
+}
+
+.btn-action-primary:hover,
+.btn-action-primary:focus-visible {
+    background-color: var(--botanica-green);
+    border-color: var(--botanica-green);
+    color: #FFFFFF;
+}
+
+.btn-action-neutral {
+    background-color: var(--botanica-surface);
+    border-color: var(--botanica-border);
+    color: var(--botanica-text);
+}
+
+.btn-action-neutral:hover,
+.btn-action-neutral:focus-visible {
+    background-color: var(--botanica-cream);
+    border-color: var(--botanica-sage);
+    color: var(--botanica-green-dark);
+}
+
+.btn-action-amber {
+    background-color: #FDF6E9;
+    border-color: #E5C88B;
+    color: #7A4E00;
+}
+
+.btn-action-amber:hover,
+.btn-action-amber:focus-visible {
+    background-color: #9A6300;
+    border-color: #9A6300;
+    color: #FFFFFF;
+}
+
+.btn-action-danger {
+    background-color: #FEF3F2;
+    border-color: #F3C6C3;
+    color: #B42318;
+}
+
+.btn-action-danger:hover,
+.btn-action-danger:focus-visible {
+    background-color: #B42318;
+    border-color: #B42318;
+    color: #FFFFFF;
+}
+
+/* Status Badges */
+.badge-status-active,
+.badge-status-muted,
+.badge-status-warn,
+.badge-status-danger {
+    display: inline-block;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.32em 0.75em;
+    line-height: 1.2;
+}
+
+.badge-status-active {
+    background-color: var(--botanica-sage-soft);
+    color: var(--botanica-green-dark);
+    border: 1px solid rgba(35, 73, 39, 0.2);
+}
+
+.badge-status-muted {
+    background-color: #EFECE4;
+    color: var(--botanica-muted);
+    border: 1px solid var(--botanica-border);
+}
+
+.badge-status-warn {
+    background-color: #FEF0C7;
+    color: #7A4E00;
+    border: 1px solid #F0D28C;
+}
+
+.badge-status-danger {
+    background-color: #FEE4E2;
+    color: #B42318;
+    border: 1px solid #F6C3BE;
+}
+
+/* Footer */
+.footer-botanica {
+    background-color: var(--botanica-green-dark);
+    color: #DCE6DA;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .hero-banner img {
+        height: 250px;
+    }
+
+    .hero-overlay {
+        padding: 1.5rem;
+    }
+
+    .product-img-wrap {
+        height: 200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .product-card:hover,
+    .product-card:hover .product-img-wrap img,
+    .editorial-card:hover,
+    .brand-logo:hover .brand-circle,
+    .thumb-btn:hover {
+        transform: none !important;
+    }
+}

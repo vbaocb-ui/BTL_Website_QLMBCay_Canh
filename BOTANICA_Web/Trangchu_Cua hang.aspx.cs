@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -465,6 +465,13 @@ namespace BOTANICA_Web
             {
                 pnlError.Visible = true;
                 lblError.Text = "Vui lòng nhập đầy đủ tên, số điện thoại và địa chỉ người nhận.";
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPhone(txtReceiverPhone.Text))
+            {
+                pnlError.Visible = true;
+                lblError.Text = ValidationHelper.PhoneErrorMessage;
                 return;
             }
 

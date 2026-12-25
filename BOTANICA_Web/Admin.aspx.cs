@@ -836,6 +836,12 @@ namespace BOTANICA_Web
                 return;
             }
 
+            if (!string.IsNullOrWhiteSpace(txtEditOrderPhone.Text) && !ValidationHelper.IsValidPhone(txtEditOrderPhone.Text))
+            {
+                ShowAlert(ValidationHelper.PhoneErrorMessage, false);
+                return;
+            }
+
             using (var db = new ModelCayCanh())
             {
                 var dh = db.DonHang.FirstOrDefault(d => d.MaDonHang == orderId);
@@ -1225,6 +1231,12 @@ namespace BOTANICA_Web
                 return;
             }
 
+            if (!ValidationHelper.IsValidPhone(txtNewAccPhone.Text))
+            {
+                ShowAlert(ValidationHelper.PhoneErrorMessage, false);
+                return;
+            }
+
             string newUser = txtNewAccUser.Text.Trim();
             string newEmail = txtNewAccEmail.Text.Trim();
 
@@ -1404,6 +1416,12 @@ namespace BOTANICA_Web
         /// <summary>Lưu cập nhật thông tin hồ sơ cá nhân của Admin.</summary>
         protected void btnSaveAdminProfile_Click(object sender, EventArgs e)
         {
+            if (!ValidationHelper.IsValidPhone(txtAdminPhone.Text))
+            {
+                ShowAlert(ValidationHelper.PhoneErrorMessage, false);
+                return;
+            }
+
             using (var db = new ModelCayCanh())
             {
                 var admin = db.TaiKhoan.FirstOrDefault(t => t.MaTaiKhoan == CurrentAdminId);
@@ -1425,12 +1443,14 @@ namespace BOTANICA_Web
         /// <summary>Đổi mật khẩu đăng nhập của tài khoản Admin.</summary>
         protected void btnChangeAdminPass_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtAdminOldPass.Text) || string.IsNullOrWhiteSpace(txtAdminNewPass.Text))
+            if (string.IsNullOrWhiteSpace(txtAdminOldPass.Text) ||
+                string.IsNullOrWhiteSpace(txtAdminNewPass.Text) ||
+                string.IsNullOrWhiteSpace(txtAdminConfirmPass.Text))
             {
-                ShowAlert("Vui lòng nhập mật khẩu hiện tại và mật khẩu mới.", false);
+                ShowAlert("Vui lòng nhập đầy đủ mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới.", false);
                 return;
             }
-            if (txtAdminNewPass.Text != txtAdminConfirmPass.Text)
+            if (txtAdminNewPass.Text.Trim() != txtAdminConfirmPass.Text.Trim())
             {
                 ShowAlert("Mật khẩu xác nhận không khớp.", false);
                 return;
@@ -1448,7 +1468,16 @@ namespace BOTANICA_Web
                     return;
                 }
 
-                admin.MatKhau = txtAdminNewPass.Text.Trim();
+                string newPass = txtAdminNewPass.Text.Trim();
+                string confirmPass = txtAdminConfirmPass.Text.Trim();
+                if (newPass == admin.MatKhau || newPass == txtAdminOldPass.Text.Trim() ||
+                    confirmPass == admin.MatKhau || confirmPass == txtAdminOldPass.Text.Trim())
+                {
+                    ShowAlert("Mật khẩu mới và xác nhận mật khẩu mới không được trùng với mật khẩu đang dùng.", false);
+                    return;
+                }
+
+                admin.MatKhau = newPass;
                 db.SaveChanges();
                 AppDataStore.AddAuditLog(CurrentAdminUser, "Đổi mật khẩu Admin", CurrentAdminUser, "Thành công");
                 ShowAlert("Đổi mật khẩu Admin thành công!", true);

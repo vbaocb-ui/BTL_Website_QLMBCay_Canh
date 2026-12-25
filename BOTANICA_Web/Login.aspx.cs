@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BOTANICA_Web.Helpers;
 using BOTANICA_Web.Model;
@@ -112,6 +112,12 @@ namespace BOTANICA_Web
                 return;
             }
 
+            if (!ValidationHelper.IsValidPhone(txtRegPhone.Text))
+            {
+                ShowError(ValidationHelper.PhoneErrorMessage);
+                return;
+            }
+
             try
             {
                 using (var db = new ModelCayCanh())
@@ -162,6 +168,12 @@ namespace BOTANICA_Web
                 string.IsNullOrWhiteSpace(txtForgotPhone.Text))
             {
                 ShowError("Vui lòng nhập đầy đủ Tên đăng nhập, Email và Số điện thoại.");
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPhone(txtForgotPhone.Text))
+            {
+                ShowError(ValidationHelper.PhoneErrorMessage);
                 return;
             }
 

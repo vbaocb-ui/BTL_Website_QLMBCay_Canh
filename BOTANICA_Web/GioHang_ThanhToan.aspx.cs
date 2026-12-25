@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI.WebControls;
@@ -248,6 +248,12 @@ namespace BOTANICA_Web
                 string.IsNullOrWhiteSpace(txtReceiverAddress.Text))
             {
                 ShowAlert("Vui lòng nhập đầy đủ Tên, Số điện thoại và Địa chỉ nhận hàng.", false);
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPhone(txtReceiverPhone.Text))
+            {
+                ShowAlert(ValidationHelper.PhoneErrorMessage, false);
                 return;
             }
 

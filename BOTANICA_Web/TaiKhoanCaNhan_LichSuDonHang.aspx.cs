@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Web.UI.WebControls;
 using BOTANICA_Web.Helpers;
@@ -55,6 +55,12 @@ namespace BOTANICA_Web
         /// <summary>Lưu cập nhật họ tên, email, SĐT và địa chỉ mặc định.</summary>
         protected void btnUpdateProfile_Click(object sender, EventArgs e)
         {
+            if (!ValidationHelper.IsValidPhone(txtPhone.Text))
+            {
+                ShowMsg(ValidationHelper.PhoneErrorMessage, false);
+                return;
+            }
+
             using (var db = new ModelCayCanh())
             {
                 var tk = db.TaiKhoan.FirstOrDefault(t => t.MaTaiKhoan == CurrentUserId);
@@ -74,13 +80,15 @@ namespace BOTANICA_Web
         /// <summary>Kiểm tra mật khẩu cũ và cập nhật mật khẩu mới cho khách hàng.</summary>
         protected void btnChangePass_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtOldPass.Text) || string.IsNullOrWhiteSpace(txtNewPass.Text))
+            if (string.IsNullOrWhiteSpace(txtOldPass.Text) ||
+                string.IsNullOrWhiteSpace(txtNewPass.Text) ||
+                string.IsNullOrWhiteSpace(txtConfirmPass.Text))
             {
-                ShowMsg("Vui lòng nhập đầy đủ mật khẩu cũ và mới.", false);
+                ShowMsg("Vui lòng nhập đầy đủ mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới.", false);
                 return;
             }
 
-            if (txtNewPass.Text != txtConfirmPass.Text)
+            if (txtNewPass.Text.Trim() != txtConfirmPass.Text.Trim())
             {
                 ShowMsg("Mật khẩu xác nhận không khớp.", false);
                 return;
@@ -95,7 +103,15 @@ namespace BOTANICA_Web
                     return;
                 }
 
-                tk.MatKhau = txtNewPass.Text.Trim();
+                string newPass = txtNewPass.Text.Trim();
+                string confirmPass = txtConfirmPass.Text.Trim();
+                if (newPass == tk.MatKhau || confirmPass == tk.MatKhau)
+                {
+                    ShowMsg("Mật khẩu mới và xác nhận mật khẩu mới không được trùng với mật khẩu đang dùng.", false);
+                    return;
+                }
+
+                tk.MatKhau = newPass;
                 db.SaveChanges();
                 ShowMsg("Đổi mật khẩu thành công!", true);
             }
@@ -122,6 +138,12 @@ namespace BOTANICA_Web
                 string.IsNullOrWhiteSpace(txtAddrDetail.Text))
             {
                 ShowMsg("Vui lòng nhập đầy đủ thông tin địa chỉ.", false);
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPhone(txtAddrPhone.Text))
+            {
+                ShowMsg(ValidationHelper.PhoneErrorMessage, false);
                 return;
             }
 

@@ -32,6 +32,14 @@ namespace BOTANICA_Web
                 return;
             }
 
+            if (!ValidationHelper.IsValidPhone(txtPhone.Text))
+            {
+                pnlContactMsg.Visible = true;
+                pnlContactMsg.CssClass = "alert alert-danger py-2 small";
+                lblContactMsg.Text = ValidationHelper.PhoneErrorMessage;
+                return;
+            }
+
             AppDataStore.AddContactMessage(new ContactMessageEntry
             {
                 HoTen = txtName.Text.Trim(),
